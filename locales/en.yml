@@ -1,65 +1,117 @@
 home:
   categories:
     newestTools: Newest tools
-    favoriteTools: 'Your favorite tools'
+    favoriteTools: 'Your favourite tools'
     allTools: 'All the tools'
-    favoritesDndToolTip: 'Drag and drop to reorder favorites'
-  subtitle: 'Handy tools for developers'
+    all: 'All'
+    filter: 'Filter tools by category'
+    favoritesDndToolTip: 'Drag and drop to reorder favourites'
+  subtitle: 'Runs in your browser'
   toggleMenu: 'Toggle menu'
   home: Home
   uiLib: 'UI Lib'
-  support: 'Support IT-Tools development'
-  buyMeACoffee: 'Buy me a coffee'
-  follow:
-    title: 'You like it-tools?'
-    p1: 'Give us a star on'
-    githubRepository: 'IT-Tools GitHub repository'
-    p2: 'or follow us on'
-    twitterXAccount: 'IT-Tools X account'
-    thankYou: 'Thank you!'
+  hero:
+    eyebrow: 'Dart Browser Tools · Free · No sign-up'
+    titleA: 'Every tool you need.'
+    titleB: 'Right in your browser.'
+    lede: '{count} developer tools for encoding, converting, generating, hashing and debugging. They run on your device, so nothing you paste is uploaded, and they keep working offline.'
+  search:
+    label: 'Search the tools'
+    placeholder: 'Search {count} tools, try “json”, “base64” or “uuid”'
+    clear: 'Clear search'
+    results: 'No results for “{query}” | 1 result for “{query}” | {count} results for “{query}”'
+    empty: 'Nothing matches that yet. Try a shorter word, or browse every tool below once you clear the search.'
+  quick:
+    label: 'Popular'
+  promise:
+    label: 'How Dart Browser Tools work'
+    noUploads:
+      title: 'Nothing is uploaded'
+      text: 'Everything you paste or drop is processed by your own browser. There is no server on the other end to receive it.'
+    noAccount:
+      title: 'No account, no trackers'
+      text: 'Open a tool and use it. Favourites and settings stay in your browser’s local storage, on your device.'
+    offline:
+      title: 'Works offline'
+      text: 'Tools are cached on your device after your first visit, so they keep working without a connection. Install them as an app if you like.'
+    openSource:
+      title: 'Open source'
+      text: 'Free software under GPL-3.0, based on IT-Tools by Corentin Thomasset. Every line is on GitHub.'
+  browser:
+    eyebrow: 'Coming Q1 2027'
+    titleA: 'The full Dart Browser.'
+    titleB: 'Built the same way.'
+    text: 'These tools are the first public piece of Dart. The browser itself is a Chromium browser with a local-first AI agent, hardware-bound keys and post-quantum TLS. It is in private beta on macOS and Windows now, and the full release lands in Q1 2027.'
+    cta: 'See what is coming'
+    beta: 'Private beta'
+    fact1:
+      title: 'Local-first agent'
+      text: 'Reads the tabs you point it at, runs on your hardware, and asks before it acts.'
+    fact2:
+      title: 'Bring your own model'
+      text: 'A cloud key, a local runtime, or your company gateway. Your choice, your bill.'
+    fact3:
+      title: 'Full release in Q1 2027'
+      text: 'macOS and Windows first, with Linux following. Private beta is running now.'
+  browserPill:
+    text: 'Dart Browser · Q1 2027'
+    label: 'Dart Browser, full release in Q1 2027'
+  footer:
+    basedOn: 'Based on'
+    by: 'by'
+    source: 'Source code'
+    privacy: 'Privacy'
   nav:
-    github: 'GitHub repository'
-    githubRepository: 'IT-Tools GitHub repository'
-    twitterX: 'X account'
-    twitterXAccount: 'IT Tools X account'
-    about: 'About  IT-Tools'
+    github: 'Source code on GitHub'
+    githubRepository: 'Dart Browser Tools on GitHub'
+    about: 'About Dart Browser Tools'
     aboutLabel: 'About'
     darkMode: 'Dark mode'
     lightMode: 'Light mode'
     mode: 'Toggle dark/light mode'
+toolLayout:
+  local: 'Runs on your device'
 about:
   content: >
-    # About IT-Tools
+    # About Dart Browser Tools
 
-    This wonderful website, made with ❤ by [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=about) , aggregates useful tools for developer and people working in IT. If you find it useful, please feel free to share it to people you think may find it useful too and don't forget to bookmark it in your shortcut bar!
+    Dart Browser Tools are free developer tools from [Dart Browser](/browser.html): encoders, converters, generators, hashing, network calculators and more. They are built to work the way the Dart browser does, which means your data stays on your machine.
 
-    IT Tools is open-source (under the GPL-3.0 license) and free, and will always be, but it costs me money to host and renew the domain name. If you want to support my work, and encourage me to add more tools, please consider supporting by [sponsoring me](https://www.buymeacoffee.com/cthmsst).
+    ## Everything runs in your browser
 
-    ## Technologies
+    Each tool is plain JavaScript that runs inside the page. Text you paste and files you drop are processed by your own browser and are never sent to a server. There is no account, no analytics, and the page makes no requests to other servers. Your favourites, theme and language are kept in your browser's local storage.
 
-    IT Tools is made in Vue.js (Vue 3) with the the Naive UI component library and is hosted and continuously deployed by Vercel. Third-party open-source libraries are used in some tools, you may find the complete list in the [package.json](https://github.com/CorentinTh/it-tools/blob/main/package.json) file of the repository.
+    After your first visit the tools are cached on your device by a service worker, so they keep working offline. You can install them as an app from your browser's menu.
+
+    ## Open source, with thanks
+
+    Dart Browser Tools is a modified version of [IT-Tools](https://github.com/CorentinTh/it-tools), created by [Corentin Thomasset](https://github.com/CorentinTh). Like IT-Tools, it is free software under the [GNU General Public License v3.0](https://github.com/dartbrowser/dart-browser-tools/blob/main/LICENSE). The complete source code, including every change we made, is on [GitHub](https://github.com/dartbrowser/dart-browser-tools).
+
+    It is built with Vue 3 and the Naive UI component library. Some tools use third-party open-source libraries, listed in the [package.json](https://github.com/dartbrowser/dart-browser-tools/blob/main/package.json) file.
+
+    ## The full Dart Browser arrives in Q1 2027
+
+    Dart is a Chromium browser with a local-first AI agent and hardware-bound cryptography. It is in private beta on macOS and Windows, and the full release is planned for Q1 2027. [See what is coming](/browser.html) or [join the private beta](/private-beta.html).
 
     ## Found a bug? A tool is missing?
 
-    If you need a tool that is currently not present here, and you think can be useful, you are welcome to submit a feature request in the [issues section](https://github.com/CorentinTh/it-tools/issues/new/choose) in the GitHub repository.
-
-    And if you found a bug, or something doesn't work as expected, please file a bug report in the [issues section](https://github.com/CorentinTh/it-tools/issues/new/choose) in the GitHub repository.
+    Open an [issue on GitHub](https://github.com/dartbrowser/dart-browser-tools/issues/new), or write to [team{'@'}dartbrowser.com](mailto:team{'@'}dartbrowser.com). A person reads every message.
 
 404:
   notFound: '404 Not Found'
   sorry: 'Sorry, this page does not seem to exist'
   maybe: 'Maybe the cache is doing tricky things, try force-refreshing?'
-  backHome: 'Back home'
+  backHome: 'Back to the tools'
 favoriteButton:
-  remove: 'Remove from favorites'
-  add: 'Add to favorites'
+  remove: 'Remove from favourites'
+  add: 'Add to favourites'
 toolCard:
   new: New
 search:
   label: Search
 tools:
   categories:
-    favorite-tools: 'Your favorite tools'
+    favorite-tools: 'Your favourite tools'
     crypto: Crypto
     converter: Converter
     web: Web

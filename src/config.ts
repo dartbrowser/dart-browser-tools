@@ -12,7 +12,7 @@ export const config = figue({
       doc: 'Application last commit SHA version',
       format: 'string',
       default: '',
-      env: 'VITE_VERCEL_GIT_COMMIT_SHA',
+      env: 'VITE_COMMIT_SHA',
     },
     baseUrl: {
       doc: 'Application base url',

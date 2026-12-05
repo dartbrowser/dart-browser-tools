@@ -101,7 +101,12 @@ function activateOption(option: PaletteOption) {
   }
 
   if (option.href) {
-    window.open(option.href, '_blank');
+    if (option.href.startsWith('/')) {
+      window.location.href = option.href;
+    }
+    else {
+      window.open(option.href, '_blank');
+    }
 
     if (closeAfterNavigation) {
       close();

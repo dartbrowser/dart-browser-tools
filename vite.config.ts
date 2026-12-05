@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { URL, fileURLToPath } from 'node:url';
 
@@ -17,6 +18,36 @@ import svgLoader from 'vite-svg-loader';
 import { configDefaults } from 'vitest/config';
 
 const baseUrl = process.env.BASE_URL ?? '/';
+const packageVersion: string = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')).version;
+
+// Expose the commit being built (GitHub Actions sets GITHUB_SHA) to the footer.
+process.env.VITE_COMMIT_SHA ??= process.env.GITHUB_SHA ?? '';
+
+// Every client-side route the service worker may answer offline: the home page,
+// the about page, and each tool's path (plus the old paths that redirect to it).
+// Anything else (the dartbrowser.com marketing pages) always goes to the network.
+function collectAppRoutes(): string[] {
+  const toolsDir = resolve(__dirname, 'src/tools');
+  const routes = ['/', '/about-tools'];
+  for (const entry of readdirSync(toolsDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) {
+      continue;
+    }
+    let source = '';
+    try {
+      source = readFileSync(resolve(toolsDir, entry.name, 'index.ts'), 'utf-8');
+    }
+    catch {
+      continue;
+    }
+    for (const match of source.matchAll(/['"](\/[a-z0-9-]+)['"]/g)) {
+      routes.push(match[1]);
+    }
+  }
+  return [...new Set(routes)];
+}
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const appRouteRegExps = collectAppRoutes().map(route => new RegExp(`^${escapeRegExp(route)}/?$`));
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -56,36 +87,52 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       strategies: 'generateSW',
+      workbox: {
+        navigateFallback: 'index.html',
+        navigateFallbackAllowlist: appRouteRegExps,
+        runtimeCaching: [
+          {
+            // The two largest tool bundles are above the precache size limit;
+            // keep them once they have been used so they work offline too.
+            urlPattern: /\/tools-assets\/.*\.js$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'dart-tools-chunks', expiration: { maxEntries: 40 } },
+          },
+          {
+            urlPattern: /\/tools-assets\/.*\.(?:woff2?|ttf)$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'dart-tools-fonts', expiration: { maxEntries: 60 } },
+          },
+        ],
+      },
       manifest: {
-        name: 'IT Tools',
-        description: 'Aggregated set of useful tools for developers.',
+        id: '/',
+        name: 'Dart Browser Tools',
+        short_name: 'Dart Tools',
+        description: 'Developer tools that run entirely in your browser. No uploads, no account, works offline.',
         display: 'standalone',
-        lang: 'fr-FR',
+        lang: 'en',
         start_url: `${baseUrl}?utm_source=pwa&utm_medium=pwa`,
+        scope: baseUrl,
         orientation: 'any',
-        theme_color: '#18a058',
-        background_color: '#f1f5f9',
+        theme_color: '#F7F7F7',
+        background_color: '#F7F7F7',
         icons: [
           {
-            src: '/favicon-16x16.png',
-            type: 'image/png',
-            sizes: '16x16',
-          },
-          {
-            src: '/favicon-32x32.png',
-            type: 'image/png',
-            sizes: '32x32',
-          },
-          {
-            src: '/android-chrome-192x192.png',
+            src: '/favicon-192.png',
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: '/android-chrome-512x512.png',
+            src: '/favicon-512.png',
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'any maskable',
+            purpose: 'any',
+          },
+          {
+            src: '/favicon.svg',
+            sizes: 'any',
+            type: 'image/svg+xml',
           },
         ],
       },
@@ -105,12 +152,14 @@ export default defineConfig({
     },
   },
   define: {
-    'import.meta.env.PACKAGE_VERSION': JSON.stringify(process.env.npm_package_version),
+    'import.meta.env.PACKAGE_VERSION': JSON.stringify(packageVersion),
   },
   test: {
     exclude: [...configDefaults.exclude, '**/*.e2e.spec.ts'],
   },
   build: {
     target: 'esnext',
+    // Kept apart from dartbrowser.com's own /assets folder when the two are deployed together.
+    assetsDir: 'tools-assets',
   },
 });

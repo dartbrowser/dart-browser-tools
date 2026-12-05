@@ -27,7 +27,7 @@ const router = createRouter({
       component: HomePage,
     },
     {
-      path: '/about',
+      path: '/about-tools',
       name: 'about',
       component: () => import('./pages/About.vue'),
     },

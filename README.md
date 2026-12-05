@@ -1,133 +1,48 @@
-<picture>
-    <source srcset="./.github/logo-dark.png" media="(prefers-color-scheme: light)">
-    <source srcset="./.github/logo-white.png" media="(prefers-color-scheme: dark)">
-    <img src="./.github/logo-dark.png" alt="logo">
-</picture>
+# Dart Browser Tools
 
-<p align="center">
-Useful tools for developer and people working in IT. <a href="https://it-tools.tech">Try it!</a>
-</p>
+Free developer tools that run entirely in your browser, live at **[dartbrowser.com](https://dartbrowser.com)**.
 
-## Functionalities and roadmap
+JSON, Base64, JWT, UUID, hashing, regex, cron, network calculators and about 80 more. Everything runs on your device: text you paste and files you drop are processed by your own browser and never uploaded. There is no account, no analytics and no requests to other servers, and once you have visited the site the tools keep working offline (a service worker caches them, and the site can be installed as an app).
 
-Please check the [issues](https://github.com/CorentinTh/it-tools/issues) to see if some feature listed to be implemented.
+The full Dart Browser, a Chromium browser with a local-first AI agent and hardware-bound cryptography, arrives in Q1 2027. See [dartbrowser.com/browser.html](https://dartbrowser.com/browser.html).
 
-You have an idea of a tool? Submit a [feature request](https://github.com/CorentinTh/it-tools/issues/new/choose)!
+## Based on IT-Tools
 
-## Self host
+Dart Browser Tools is a modified version of [IT-Tools](https://github.com/CorentinTh/it-tools) by [Corentin Thomasset](https://github.com/CorentinTh), used and redistributed under the terms of the GNU General Public License v3.0. Thank you, Corentin.
 
-Self host solutions for your homelab
+This repository is the complete corresponding source for what is served at dartbrowser.com. It is released under the same licence; see [LICENSE](./LICENSE).
 
-**From docker hub:**
+### Changes from upstream
 
-```sh
-docker run -d --name it-tools --restart unless-stopped -p 8080:80 corentinth/it-tools:latest
-```
+Modified by Dart Browser, December 2026. Imported from IT-Tools `2024.10.22-7ca5933`.
 
-**From github packages:**
+- Rebranded as Dart Browser Tools: name, mark, icons, page titles, PWA manifest and social cards.
+- Restyled in the Dart Browser "Daylight" design system: paper ground, ink type, one indigo accent, Lora / Inter Tight / DM Mono (self-hosted via Fontsource, so no font requests leave the site).
+- New home page: search across every tool, popular picks, category filters, and a statement of how the tools handle data.
+- Tool pages show their category and that they run on the device; the About page moved to `/about-tools` so it does not collide with dartbrowser.com's `/about`.
+- Removed the "Buy me a coffee" button and the upstream X / GitHub links; links now point at this repository.
+- The service worker only answers the app's own routes offline, so it can share an origin with the rest of dartbrowser.com.
+- Built assets go to `tools-assets/` so they sit beside the website's own `assets/` folder.
+- A few sample values (QR code, URL parser, OTP issuer) now use Dart Browser names.
 
-```sh
-docker run -d --name it-tools --restart unless-stopped -p 8080:80 ghcr.io/corentinth/it-tools:latest
-```
-
-**Other solutions:**
-
-- [Cloudron](https://www.cloudron.io/store/tech.ittools.cloudron.html)
-- [Tipi](https://www.runtipi.io/docs/apps-available)
-- [Unraid](https://unraid.net/community/apps?q=it-tools)
-
-## Contribute
-
-### Recommended IDE Setup
-
-[VSCode](https://code.visualstudio.com/) with the following extensions:
-
-- [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur)
-- [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
-- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
-- [i18n Ally](https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally)
-
-with the following settings:
-
-```json
-{
-  "editor.formatOnSave": false,
-  "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": true
-  },
-  "i18n-ally.localesPaths": ["locales", "src/tools/*/locales"],
-  "i18n-ally.keystyle": "nested"
-}
-```
-
-### Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
-
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
-
-1. Disable the built-in TypeScript Extension
-   1. Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-   2. Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
-
-### Project Setup
+## Develop
 
 ```sh
 pnpm install
+pnpm dev          # http://localhost:5173
+pnpm build        # production build in dist/
 ```
 
-### Compile and Hot-Reload for Development
+The `Build Dart Browser Tools` workflow in `.github/workflows/build.yml` builds every push to `main` and publishes the result to the `dist` branch. That branch is what gets merged into the dartbrowser.com deploy.
 
-```sh
-pnpm dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-pnpm build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-pnpm test
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
-```
-
-### Create a new tool
-
-To create a new tool, there is a script that generate the boilerplate of the new tool, simply run:
+### Add a tool
 
 ```sh
 pnpm run script:create:tool my-tool-name
 ```
 
-It will create a directory in `src/tools` with the correct files, and a the import in `src/tools/index.ts`. You will just need to add the imported tool in the proper category and develop the tool.
+This creates the tool's folder in `src/tools/`; add the import to `src/tools/index.ts` in the right category.
 
-## Contributors
+## Licence
 
-Big thanks to all the people who have already contributed!
-
-[![contributors](https://contrib.rocks/image?repo=corentinth/it-tools&refresh=1)](https://github.com/corentinth/it-tools/graphs/contributors)
-
-## Credits
-
-Coded with ❤️ by [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=readme).
-
-This project is continuously deployed using [vercel.com](https://vercel.com).
-
-Contributor graph is generated using [contrib.rocks](https://contrib.rocks/preview?repo=corentinth/it-tools).
-
-<a href="https://www.producthunt.com/posts/it-tools?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-it&#0045;tools" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=345793&theme=light" alt="IT&#0032;Tools - Collection&#0032;of&#0032;handy&#0032;online&#0032;tools&#0032;for&#0032;devs&#0044;&#0032;with&#0032;great&#0032;UX | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
-<a href="https://www.producthunt.com/posts/it-tools?utm_source=badge-top-post-badge&utm_medium=badge&utm_souce=badge-it&#0045;tools" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=345793&theme=light&period=daily" alt="IT&#0032;Tools - Collection&#0032;of&#0032;handy&#0032;online&#0032;tools&#0032;for&#0032;devs&#0044;&#0032;with&#0032;great&#0032;UX | Product Hunt" style="width: 250px; height: 54px;" width="250" height="54" /></a>
-
-## License
-
-This project is under the [GNU GPLv3](LICENSE).
+GNU General Public License v3.0. Original work copyright Corentin Thomasset; modifications copyright 2026 Dart Browser.

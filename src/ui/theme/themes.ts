@@ -4,8 +4,8 @@ export const { themes: appThemes, useTheme: useAppTheme } = defineThemes({
   light: {
     background: '#ffffff',
     text: {
-      baseColor: '#333639',
-      mutedColor: '#767c82',
+      baseColor: '#1F1F1F',
+      mutedColor: '#5A5A5A',
     },
     default: {
       color: 'rgba(46, 51, 56, 0.05)',
@@ -13,10 +13,10 @@ export const { themes: appThemes, useTheme: useAppTheme } = defineThemes({
       colorPressed: 'rgba(46, 51, 56, 0.22)',
     },
     primary: {
-      color: '#18a058',
-      colorHover: '#1ea54c',
-      colorPressed: '#0C7A43',
-      colorFaded: '#18a0582f',
+      color: '#4B55DB',
+      colorHover: '#3942C4',
+      colorPressed: '#2F37A8',
+      colorFaded: '#4B55DB1f',
     },
     warning: {
       color: '#f59e0b',
@@ -38,7 +38,7 @@ export const { themes: appThemes, useTheme: useAppTheme } = defineThemes({
     },
   },
   dark: {
-    background: '#1e1e1e',
+    background: '#1C1C1C',
     text: {
       baseColor: '#ffffffd1',
       mutedColor: '#ffffff80',
@@ -49,10 +49,10 @@ export const { themes: appThemes, useTheme: useAppTheme } = defineThemes({
       colorPressed: 'rgba(255, 255, 255, 0.24)',
     },
     primary: {
-      color: '#1ea54c',
-      colorHover: '#36AD6A',
-      colorPressed: '#0C7A43',
-      colorFaded: '#18a0582f',
+      color: '#9AA1F5',
+      colorHover: '#B3B8F8',
+      colorPressed: '#7F87EE',
+      colorFaded: '#9AA1F52a',
     },
     warning: {
       color: '#f59e0b',

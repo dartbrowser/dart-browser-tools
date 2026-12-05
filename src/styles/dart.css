@@ -1,0 +1,115 @@
+/* Dart Browser "Daylight" tokens for Dart Browser Tools.
+   The same values as dartbrowser.com's styles.css, so the tools and the
+   site read as one product. Dark mode keeps the structure and inverts the ground. */
+
+:root {
+  --paper: #F7F7F7;
+  --paper-2: #EFEFEF;
+  --paper-3: #E7E7E7;
+  --card: #FFFFFF;
+  --ink: #1F1F1F;
+  --ink-2: #5A5A5A;
+  --ink-3: #696969;
+  --black: #141414;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-2: rgba(0, 0, 0, 0.14);
+  --accent: #4B55DB;
+  --accent-2: #3942C4;
+  --accent-wash: rgba(75, 85, 219, 0.09);
+  --lav: #DCD5FF;
+  --peach: #FFD9C7;
+  --butter: #FFF1A8;
+  --sky: #BFD9FF;
+  --rose: #FFC7EA;
+  --mint: #CFF3E2;
+  --good: #1C7A4C;
+  --good-bg: #E3F4EA;
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.03), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px -12px rgba(0, 0, 0, 0.14);
+  --font-serif: "Lora", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: "Inter Tight", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --wave-blue: linear-gradient(0deg, #8FC4EF 0%, rgba(143, 202, 239, 0.85) 50%, rgba(240, 254, 197, 0) 100%);
+  --wave-hi: linear-gradient(to top, rgba(0, 0, 0, 0) 30%, rgba(110, 205, 255, 0.20) 54%, rgba(255, 90, 205, 0.30) 64%, rgba(0, 0, 0, 0) 72%);
+  --wave-mask: linear-gradient(to top, #000 30%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0) 72%);
+}
+
+html.dark {
+  --paper: #141414;
+  --paper-2: #1C1C1C;
+  --paper-3: #242424;
+  --card: #1C1C1C;
+  --ink: #EDEDED;
+  --ink-2: #B4B4B4;
+  --ink-3: #A0A0A0;
+  --black: #F2F2F2;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --accent: #9AA1F5;
+  --accent-2: #B3B8F8;
+  --accent-wash: rgba(154, 161, 245, 0.12);
+  --good: #7FD6A6;
+  --good-bg: rgba(127, 214, 166, 0.12);
+  --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.3), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: rgba(75, 85, 219, 0.22);
+}
+
+/* Mono caps label, as used for eyebrows and meta across dartbrowser.com */
+.dart-caps {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.dart-serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* Small pastel status light */
+.dart-led {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #B5E853;
+  box-shadow: 0 0 0 3px rgba(181, 232, 83, 0.28);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

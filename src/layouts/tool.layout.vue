@@ -6,11 +6,12 @@ import type { HeadObject } from '@vueuse/head';
 import BaseLayout from './base.layout.vue';
 import FavoriteButton from '@/components/FavoriteButton.vue';
 import type { Tool } from '@/tools/tools.types';
+import { useToolStore } from '@/tools/tools.store';
 
 const route = useRoute();
 
 const head = computed<HeadObject>(() => ({
-  title: `${route.meta.name} - IT Tools`,
+  title: `${route.meta.name} · Dart Browser Tools`,
   meta: [
     {
       name: 'description',
@@ -28,13 +29,21 @@ const { t } = useI18n();
 const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
 const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
 const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
+const toolStore = useToolStore();
+const toolCategory = computed<string | undefined>(() => toolStore.tools.find(({ path }) => path === route.path)?.category);
 </script>
 
 <template>
   <BaseLayout>
     <div class="tool-layout">
       <div class="tool-header">
-        <div flex flex-nowrap items-center justify-between>
+        <div class="tool-eyebrow dart-caps">
+          <span class="dart-led" aria-hidden="true" />
+          <span v-if="toolCategory">{{ toolCategory }} &middot;</span>
+          <span>{{ $t('toolLayout.local') }}</span>
+        </div>
+
+        <div flex flex-nowrap items-center justify-between gap-12px>
           <n-h1>
             {{ toolTitle }}
           </n-h1>
@@ -43,8 +52,6 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
             <FavoriteButton :tool="{ name: route.meta.name, path: route.path } as Tool" />
           </div>
         </div>
-
-        <div class="separator" />
 
         <div class="description">
           {{ toolDescription }}
@@ -78,30 +85,32 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
   box-sizing: border-box;
 
   .tool-header {
-    padding: 40px 0;
+    padding: 44px 0 34px;
     width: 100%;
 
-    .n-h1 {
-      opacity: 0.9;
-      font-size: 40px;
-      font-weight: 400;
-      margin: 0;
-      line-height: 1;
+    .tool-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .separator {
-      width: 200px;
-      height: 2px;
-      background: rgb(161, 161, 161);
-      opacity: 0.2;
-
-      margin: 10px 0;
+    .n-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      margin: 0;
+      line-height: 1.05;
+      color: var(--ink);
     }
 
     .description {
-      margin: 0;
-
-      opacity: 0.7;
+      margin: 14px 0 0;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      max-width: 60ch;
     }
   }
 }

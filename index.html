@@ -2,50 +2,71 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IT Tools - Handy online tools for developers</title>
-    <meta itemprop="name" content="IT Tools - Handy online tools for developers" />
+    <title>Dart Browser Tools: free developer tools that run in your browser</title>
+    <meta itemprop="name" content="Dart Browser Tools" />
     <meta
       name="description"
-      content="Collection of handy online tools for developers, with great UX. IT Tools is a free and open-source collection of handy online tools for developers & people working in IT."
+      content="Free developer tools from Dart Browser: JSON, Base64, JWT, UUID, hashing, regex, network calculators and more. Everything runs on your device, nothing is uploaded, no sign-up, and it works offline."
     />
     <meta
       itemprop="description"
-      content="Collection of handy online tools for developers, with great UX. IT Tools is a free and open-source collection of handy online tools for developers & people working in IT."
+      content="Free developer tools from Dart Browser: JSON, Base64, JWT, UUID, hashing, regex, network calculators and more. Everything runs on your device, nothing is uploaded, no sign-up, and it works offline."
     />
-    <link rel="author" href="humans.txt" />
-    <link rel="canonical" href="https://it-tools.tech" />
+    <link rel="author" href="/humans.txt" />
+    <link rel="canonical" href="https://dartbrowser.com/" />
 
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
-    <link rel="mask-icon" href="safari-pinned-tab.svg" color="#18a058" />
-    <meta name="msapplication-TileColor" content="#da532c" />
-    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F7F7F7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
 
-    <meta property="og:url" content="https://it-tools.tech/" />
+    <meta property="og:site_name" content="Dart Browser" />
+    <meta property="og:url" content="https://dartbrowser.com/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="IT Tools - Handy online tools for developers" />
+    <meta property="og:title" content="Dart Browser Tools: every tool you need, right in your browser" />
     <meta
       property="og:description"
-      content="Collection of handy online tools for developers, with great UX. IT Tools is a free and open-source collection of handy online tools for developers & people working in IT."
+      content="Free developer tools that run entirely on your device. No uploads, no account, works offline."
     />
-    <meta property="og:image" content="https://it-tools.tech/banner.png?v=2" />
+    <meta property="og:image" content="https://dartbrowser.com/og-tools.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@ittoolsdottech" />
-    <meta name="twitter:creator" content="@cthmsst" />
-
-    <meta name="twitter:title" content="IT Tools - Handy online tools for developers" />
+    <meta name="twitter:title" content="Dart Browser Tools: every tool you need, right in your browser" />
     <meta
       name="twitter:description"
-      content="Collection of handy online tools for developers, with great UX. IT Tools is a free and open-source collection of handy online tools for developers & people working in IT."
+      content="Free developer tools that run entirely on your device. No uploads, no account, works offline."
     />
-    <meta name="twitter:image" content="https://it-tools.tech/banner.png?v=2" />
-    <meta name="twitter:image:alt" content="IT Tools - Handy online tools for developers" />
+    <meta name="twitter:image" content="https://dartbrowser.com/og-tools.png" />
+    <meta name="twitter:image:alt" content="Dart Browser Tools: every tool you need, right in your browser" />
+
+    <script>
+      // Paint the right ground before Vue boots, so there is no flash.
+      try {
+        var mode = localStorage.getItem('vueuse-color-scheme');
+        var dark = mode === 'dark' || ((!mode || mode === 'auto') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <style>
+      html { background: #F7F7F7; }
+      html.dark { background: #141414; }
+    </style>
   </head>
   <body>
+    <noscript>
+      <div style="max-width:560px;margin:80px auto;padding:0 24px;font:16px/1.6 system-ui,sans-serif;color:#1F1F1F">
+        <h1 style="font:600 32px/1.15 Georgia,serif">Dart Browser Tools</h1>
+        <p>These tools run entirely in your browser, so they need JavaScript. Turn it on and reload the page.</p>
+        <p><a href="/browser.html">Read about Dart Browser</a></p>
+      </div>
+    </noscript>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

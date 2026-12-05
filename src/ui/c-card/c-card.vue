@@ -23,8 +23,9 @@ const theme = useTheme();
 .c-card {
   background-color: v-bind('theme.backgroundColor');
   border: 1px solid v-bind('theme.borderColor');
-  border-radius: 4px;
+  border-radius: 16px;
   padding: 20px 24px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
 
   &-title {
     font-size: 16px;
