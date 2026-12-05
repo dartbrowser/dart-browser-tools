@@ -26,6 +26,7 @@ const router = createRouter({
       name: 'home',
       component: HomePage,
     },
+    { path: '/index.html', redirect: '/' },
     {
       path: '/about-tools',
       name: 'about',

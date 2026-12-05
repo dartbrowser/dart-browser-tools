@@ -17,7 +17,7 @@ This repository is the complete corresponding source for what is served at dartb
 Modified by Dart Browser, December 2026. Imported from IT-Tools `2024.10.22-7ca5933`.
 
 - Rebranded as Dart Browser Tools: name, mark, icons, page titles, PWA manifest and social cards.
-- Restyled in the Dart Browser "Daylight" design system: paper ground, ink type, one indigo accent, Lora / Inter Tight / DM Mono (self-hosted via Fontsource, so no font requests leave the site).
+- Restyled in the Dart Browser "Daylight" design system: paper ground, ink type, one indigo accent, Lora, Inter Tight and DM Mono, self-hosted as Latin subsets under the SIL Open Font License (`src/assets/fonts/`), so no font requests leave the site.
 - New home page: search across every tool, popular picks, category filters, and a statement of how the tools handle data.
 - Tool pages show their category and that they run on the device; the About page moved to `/about-tools` so it does not collide with dartbrowser.com's `/about`.
 - Removed the "Buy me a coffee" button and the upstream X / GitHub links; links now point at this repository.
