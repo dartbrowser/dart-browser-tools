@@ -67,13 +67,6 @@ const tools = computed<ToolCategory[]>(() => [
             </template>
           </div>
           <div class="footer-line">
-            {{ $t('home.footer.basedOn') }}
-            <c-link target="_blank" rel="noopener" href="https://github.com/CorentinTh/it-tools">
-              IT-Tools
-            </c-link>
-            {{ $t('home.footer.by') }} Corentin Thomasset.
-          </div>
-          <div class="footer-line">
             <c-link target="_blank" rel="noopener" :href="`${sourceUrl}/blob/main/LICENSE`">
               GPL-3.0
             </c-link>
@@ -81,11 +74,13 @@ const tools = computed<ToolCategory[]>(() => [
             <c-link target="_blank" rel="noopener" :href="sourceUrl">
               {{ $t('home.footer.source') }}
             </c-link>
-            &middot;
-            <a class="plain-link" href="/privacy.html">{{ $t('home.footer.privacy') }}</a>
           </div>
           <div class="footer-line">
-            &copy; {{ new Date().getFullYear() }} Dart Browser
+            <c-link to="/about-tools">
+              {{ $t('home.footer.legal') }}
+            </c-link>
+            &middot;
+            <a class="plain-link" href="/privacy.html">{{ $t('home.footer.privacy') }}</a>
           </div>
         </div>
       </div>

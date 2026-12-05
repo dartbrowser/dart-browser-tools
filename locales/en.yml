@@ -38,7 +38,7 @@ home:
       text: 'Tools are cached on your device after your first visit, so they keep working without a connection. Install them as an app if you like.'
     openSource:
       title: 'Open source'
-      text: 'Free software under GPL-3.0, based on IT-Tools by Corentin Thomasset. Every line is on GitHub.'
+      text: 'Free software under the GPL-3.0 licence. Every line of the source is on GitHub.'
   browser:
     eyebrow: 'Coming Q1 2027'
     titleA: 'The full Dart Browser.'
@@ -59,9 +59,8 @@ home:
     text: 'Dart Browser · Q1 2027'
     label: 'Dart Browser, full release in Q1 2027'
   footer:
-    basedOn: 'Based on'
-    by: 'by'
     source: 'Source code'
+    legal: 'Licence & notices'
     privacy: 'Privacy'
   nav:
     github: 'Source code on GitHub'
@@ -85,11 +84,15 @@ about:
 
     After your first visit the tools are cached on your device by a service worker, so they keep working offline. You can install them as an app from your browser's menu.
 
-    ## Open source, with thanks
+    ## Open source
 
-    Dart Browser Tools is a modified version of [IT-Tools](https://github.com/CorentinTh/it-tools), created by [Corentin Thomasset](https://github.com/CorentinTh). Like IT-Tools, it is free software under the [GNU General Public License v3.0](https://github.com/dartbrowser/dart-browser-tools/blob/main/LICENSE). The complete source code, including every change we made, is on [GitHub](https://github.com/dartbrowser/dart-browser-tools).
+    Dart Browser Tools is free software, released under the [GNU General Public License v3.0](https://github.com/dartbrowser/dart-browser-tools/blob/main/LICENSE). The complete source code is on [GitHub](https://github.com/dartbrowser/dart-browser-tools). It is built with Vue 3 and the Naive UI component library; some tools use third-party open-source libraries, listed in the [package.json](https://github.com/dartbrowser/dart-browser-tools/blob/main/package.json) file.
 
-    It is built with Vue 3 and the Naive UI component library. Some tools use third-party open-source libraries, listed in the [package.json](https://github.com/dartbrowser/dart-browser-tools/blob/main/package.json) file.
+    ## Licence and notices
+
+    Copyright © Corentin Thomasset, author of [IT-Tools](https://github.com/CorentinTh/it-tools), on which Dart Browser Tools is based. Modifications copyright © 2026 Dart Browser.
+
+    This program is free software: you can redistribute it and modify it under the terms of the GNU General Public License, version 3. It comes with ABSOLUTELY NO WARRANTY, to the extent permitted by law. Read the [full licence](https://github.com/dartbrowser/dart-browser-tools/blob/main/LICENSE).
 
     ## The full Dart Browser arrives in Q1 2027
 
