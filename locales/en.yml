@@ -11,13 +11,15 @@ home:
   home: Home
   uiLib: 'UI Lib'
   hero:
-    eyebrow: 'Dart Browser Tools · Free · No sign-up'
+    eyebrowBrand: 'Dart Browser Tools'
+    eyebrow: 'Free · No sign-up'
     titleA: 'Every tool you need.'
     titleB: 'Right in your browser.'
     lede: '{count} developer tools for encoding, converting, generating, hashing and debugging. They run on your device, so nothing you paste is uploaded, and they keep working offline.'
   search:
     label: 'Search the tools'
     placeholder: 'Search {count} tools, try “json”, “base64” or “uuid”'
+    placeholderShort: 'Search {count} tools'
     clear: 'Clear search'
     results: 'No results for “{query}” | 1 result for “{query}” | {count} results for “{query}”'
     empty: 'Nothing matches that yet. Try a shorter word, or browse every tool below once you clear the search.'

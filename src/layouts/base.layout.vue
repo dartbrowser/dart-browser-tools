@@ -178,7 +178,7 @@ const tools = computed<ToolCategory[]>(() => [
   background: rgba(255, 255, 255, 0.14);
 }
 
-:global(html.dark) .browser-pill-mark {
+:global(html.dark .browser-pill-mark) {
   background: rgba(0, 0, 0, 0.1);
 }
 

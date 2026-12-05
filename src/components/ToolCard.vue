@@ -99,7 +99,7 @@ const pastel = computed(() => {
   &.is-rose { background: var(--rose); }
 }
 
-:global(html.dark) .tool-icon {
+:global(html.dark .tool-card .tool-icon) {
   color: #141414;
   opacity: 0.88;
 }

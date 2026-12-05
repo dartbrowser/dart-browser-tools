@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {
   IconArrowRight,
-  IconArrowUpRight,
   IconCloudOff,
   IconDragDrop,
   IconSearch,
@@ -26,6 +25,7 @@ const { t } = useI18n();
 useHead({ title: 'Dart Browser Tools: free developer tools that run in your browser' });
 
 const toolCount = computed(() => toolStore.tools.length);
+const isNarrow = useMediaQuery('(max-width: 560px)');
 
 // --- favourites (drag to reorder) -------------------------------------------
 const favoriteTools = computed(() => toolStore.favoriteTools);
@@ -98,7 +98,8 @@ const promises = computed(() => [
       <div class="hero-copy">
         <div class="hero-eyebrow dart-caps">
           <span class="dart-led" aria-hidden="true" />
-          {{ $t('home.hero.eyebrow') }}
+          <span class="eyebrow-brand">{{ $t('home.hero.eyebrowBrand') }} &middot;</span>
+          <span>{{ $t('home.hero.eyebrow') }}</span>
         </div>
 
         <h1 id="home-title" class="hero-title">
@@ -120,7 +121,7 @@ const promises = computed(() => [
             type="search"
             autocomplete="off"
             spellcheck="false"
-            :placeholder="$t('home.search.placeholder', { count: toolCount })"
+            :placeholder="isNarrow ? $t('home.search.placeholderShort', { count: toolCount }) : $t('home.search.placeholder', { count: toolCount })"
             aria-controls="tool-results"
           >
           <button v-if="query" type="button" class="search-clear" :aria-label="$t('home.search.clear')" @click="clearSearch">
@@ -260,7 +261,6 @@ const promises = computed(() => [
             </a>
             <a class="btn btn-ghost" href="/private-beta.html">
               {{ $t('home.browser.beta') }}
-              <n-icon :component="IconArrowUpRight" size="16" />
             </a>
           </div>
         </div>
@@ -322,6 +322,10 @@ const promises = computed(() => [
   border-radius: 999px;
   background: var(--paper);
   border: 1px solid var(--line);
+}
+
+.eyebrow-brand {
+  margin-right: -2px;
 }
 
 .hero-title {
@@ -439,7 +443,7 @@ const promises = computed(() => [
   color: #333;
 }
 
-:global(html.dark) .quick-label {
+:global(html.dark .hero .quick-label) {
   color: var(--ink-2);
 }
 
@@ -501,7 +505,7 @@ const promises = computed(() => [
   }
 }
 
-:global(html.dark) .wave {
+:global(html.dark .hero .wave) {
   opacity: 0.45;
 }
 
@@ -863,6 +867,10 @@ const promises = computed(() => [
   }
 
   .search-kbd {
+    display: none;
+  }
+
+  .eyebrow-brand {
     display: none;
   }
 
