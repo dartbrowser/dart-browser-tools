@@ -1,0 +1,10 @@
+/* TEAM */
+Dart Browser Tools: Dart Browser
+Site: https://dartbrowser.com
+Source: https://github.com/dartbrowser/dart-browser-tools
+Contact: team@dartbrowser.com
+
+/* THANKS */
+Original author of IT-Tools, on which Dart Browser Tools is based: Corentin Thomasset
+Site: https://github.com/CorentinTh
+Project: https://github.com/CorentinTh/it-tools (GPL-3.0)
