@@ -69,7 +69,9 @@ html.js .dt-prerender { display: none; }
 .dt-skip:focus { left: 8px; }
 .dt-side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--paper-2); overflow: hidden; }
 .dt-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-.dt-view { flex: 1; overflow: auto; min-height: 0; outline: none; scroll-behavior: smooth; }
+.dt-view { position: relative; flex: 1; overflow: auto; min-height: 0; outline: none; scroll-behavior: smooth; }
+/* the app is a fixed-height shell: only the panes scroll, never the page behind them */
+html:has(#dt-root.dt-app), html:has(#dt-root.dt-app) body { overflow: hidden; }
 .dt-brand { display: flex; align-items: center; justify-content: space-between; padding: 14px 12px 10px 16px; }
 .dt-brand-l { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .dt-logo { color: var(--black); display: flex; }
@@ -797,6 +799,7 @@ html.dark .dt-h1 mark { background: linear-gradient(transparent 12%, #5A4A10 12%
 }
 
 @media print {
+  html:has(#dt-root.dt-app), html:has(#dt-root.dt-app) body { overflow: visible; height: auto; }
   .dt-side, .dt-top, .dt-status, .dt-sf, .dt-crumbs, .dt-tfoot, .dt-thead .dt-star, .dt-rel { display: none !important; }
   .dt-app { display: block; height: auto; }
   .dt-view { overflow: visible; }
@@ -958,3 +961,5 @@ html.dark .dt-hx-glow { opacity: .13; }
 .dt-also b { margin-right: 4px; }
 .dt-also-k { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); font-size: 13px; }
 .dt-nav-all { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); }
+.dt-sf-ok { margin: 10px 0 0; font-size: 13.5px; color: var(--ok); }
+.dt-sf-ok:empty { display: none; }

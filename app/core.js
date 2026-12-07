@@ -1074,15 +1074,24 @@
       ['Company', [['About', '/about.html'], ['Careers', '/careers.html'], ['Blog', '/blog.html'], ['Contact', '/contact.html']]],
       ['Trust', [['Security & data', '/security.html'], ['Privacy', '/privacy.html'], ['Terms', '/terms.html'], ['Tools privacy', '/tools-privacy/'], ['Tools terms', '/tools-terms/'], ['security@dartbrowser.com', 'mailto:security@dartbrowser.com'], ['legal@dartbrowser.com', 'mailto:legal@dartbrowser.com']]]];
     var seal = '<svg viewBox="0 0 120 120"><defs><path id="dt-seal-path" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><g class="dt-seal-spin"><text font-family="Lora, Georgia, serif" font-size="10.5" font-weight="600" fill="currentColor"><textPath href="#dt-seal-path" textLength="279" lengthAdjust="spacing">DART BROWSER &#183; BUILT IN DELHI &amp; SF &#183;</textPath></text></g><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="60" cy="60" r="21" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="60" cy="60" r="11" fill="none" stroke="currentColor" stroke-width="1"/><g transform="translate(49.5 49.5) scale(0.66)"><path d="' + LOGO_PATH + '" fill="currentColor"/></g></svg>';
-    var form = h('form', { class: 'dt-sf-form', action: 'mailto:team@dartbrowser.com', method: 'post', enctype: 'text/plain' },
+    /* the signup opens a ready-to-send email; the form itself never posts to a mailto: address,
+       which browsers treat as an insecure form on an https page */
+    var sfEmail = h('input', { id: 'dt-sf-email', name: 'email', type: 'email', placeholder: 'you@company.com', autocomplete: 'email', spellcheck: 'false', required: true });
+    var sfNote = h('p', { class: 'dt-sf-ok', role: 'status', 'aria-live': 'polite' });
+    var form = h('form', { class: 'dt-sf-form', onsubmit: function (e) {
+        e.preventDefault();
+        if (!sfEmail.checkValidity()) { sfEmail.reportValidity(); return; }
+        location.href = 'mailto:team@dartbrowser.com?subject=' + encodeURIComponent('Subscribe me to the Dart newsletter') + '&body=' + encodeURIComponent('Please add ' + sfEmail.value.trim() + ' to the Dart newsletter.');
+        sfNote.textContent = 'Your email app should open with the request ready to send.';
+      } },
       h('label', { class: 'dt-vh', for: 'dt-sf-email' }, 'Email address'),
-      h('input', { id: 'dt-sf-email', name: 'email', type: 'email', placeholder: 'you@company.com', autocomplete: 'email', required: true }),
+      sfEmail,
       h('button', { type: 'submit', class: 'dt-btn primary' }, 'Subscribe'));
     return h('footer', { class: 'dt-sf' },
       h('div', { class: 'dt-sf-w' },
         h('div', { class: 'dt-sf-sign' },
           h('div', null, h('h2', null, 'The web is changing shape. We’ll tell you how.'), h('p', null, 'Roughly one letter a month: what we shipped, what broke, and what we learned about running agents on your own hardware.')),
-          h('div', null, form, h('p', { class: 'dt-sf-fine' }, 'We use your address for this newsletter and nothing else. Unsubscribe from any issue. See the ', sA('/privacy.html', 'privacy policy'), '.'))),
+          h('div', null, form, sfNote, h('p', { class: 'dt-sf-fine' }, 'We use your address for this newsletter and nothing else. Unsubscribe from any issue. See the ', sA('/privacy.html', 'privacy policy'), '.'))),
         h('div', { class: 'dt-sf-top' },
           h('div', { class: 'dt-sf-brand' },
             link('/', [h('span', { html: '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="' + LOGO_PATH + '" fill="currentColor"/></svg>' }), h('span', { class: 'dt-sf-logo-t' }, 'Dart')], 'dt-sf-logo', { 'aria-label': 'Dart Browser home' }),
