@@ -113,12 +113,12 @@
     html: '' +
       '<div class="dt-contact-a"><a class="dt-btn primary lg" href="mailto:team@dartbrowser.com">team@dartbrowser.com</a><a class="dt-btn lg" href="{REPO}/issues">Open an issue on GitHub</a></div>' +
       '<div class="dt-cards3">' +
-      '<div class="dt-ccard"><h3>Report a bug</h3><p>Tell us which tool, what you did, what you expected and what happened, plus your browser and device. Please don’t attach private files — describe them or send a harmless sample.</p><p><a href="{REPO}/issues/new">GitHub issue →</a> · <a href="mailto:team@dartbrowser.com?subject=Bug%20report">Email →</a></p></div>' +
-      '<div class="dt-ccard"><h3>Request a tool</h3><p>Missing something? Describe the job you need done. If it can run privately in a browser, we’ll consider building it — or you can contribute it yourself.</p><p><a href="{REPO}/issues/new">Suggest on GitHub →</a> · <a href="mailto:team@dartbrowser.com?subject=Tool%20request">Email →</a></p></div>' +
-      '<div class="dt-ccard"><h3>Security issue</h3><p>Found a vulnerability? Please report it privately so we can fix it before it is public. We reply within two working days.</p><p><a href="mailto:security@dartbrowser.com">security@dartbrowser.com →</a></p></div>' +
-      '<div class="dt-ccard"><h3>Privacy &amp; legal</h3><p>Questions about our privacy policy, terms or licences, and data-protection requests.</p><p><a href="mailto:legal@dartbrowser.com">legal@dartbrowser.com →</a></p></div>' +
-      '<div class="dt-ccard"><h3>Press</h3><p>Interviews, product information and assets for Dart Browser and Dart Browser Tools.</p><p><a href="mailto:press@dartbrowser.com">press@dartbrowser.com →</a></p></div>' +
-      '<div class="dt-ccard"><h3>Say hi</h3><p>Feedback, ideas, or just telling us the tools saved you some time — all welcome.</p><p><a href="mailto:team@dartbrowser.com">team@dartbrowser.com →</a></p></div>' +
+      '<div class="dt-ccard"><h3>Report a bug</h3><p>Tell us which tool, what you did, what you expected and what happened, plus your browser and device. Please don’t attach private files — describe them or send a harmless sample.</p><p><a href="{REPO}/issues/new">GitHub issue</a> · <a href="mailto:team@dartbrowser.com?subject=Bug%20report">Email</a></p></div>' +
+      '<div class="dt-ccard"><h3>Request a tool</h3><p>Missing something? Describe the job you need done. If it can run privately in a browser, we’ll consider building it — or you can contribute it yourself.</p><p><a href="{REPO}/issues/new">Suggest on GitHub</a> · <a href="mailto:team@dartbrowser.com?subject=Tool%20request">Email</a></p></div>' +
+      '<div class="dt-ccard"><h3>Security issue</h3><p>Found a vulnerability? Please report it privately so we can fix it before it is public. We reply within two working days.</p><p><a href="mailto:security@dartbrowser.com">security@dartbrowser.com</a></p></div>' +
+      '<div class="dt-ccard"><h3>Privacy &amp; legal</h3><p>Questions about our privacy policy, terms or licences, and data-protection requests.</p><p><a href="mailto:legal@dartbrowser.com">legal@dartbrowser.com</a></p></div>' +
+      '<div class="dt-ccard"><h3>Press</h3><p>Interviews, product information and assets for Dart Browser and Dart Browser Tools.</p><p><a href="mailto:press@dartbrowser.com">press@dartbrowser.com</a></p></div>' +
+      '<div class="dt-ccard"><h3>Say hi</h3><p>Feedback, ideas, or just telling us the tools saved you some time — all welcome.</p><p><a href="mailto:team@dartbrowser.com">team@dartbrowser.com</a></p></div>' +
       '</div>' +
       '<h2>Where we are</h2>' +
       '<p><b>Dart Browser</b><br>LG-41, A 2/3, Lusa Tower, Azadpur<br>Delhi 110033, India</p>' +

@@ -1123,7 +1123,7 @@
         var open = false;
         var sub = h('div', { class: 'dt-nav-sub', hidden: true },
           tools.filter(function (t) { return t.f; }).slice(0, 4).map(function (t) { return link(toolPath(t.s), t.n, 'dt-nav-s'); }),
-          link(catPath(c), 'All ' + tools.length + ' →', 'dt-nav-s dt-nav-all'));
+          link(catPath(c), 'All ' + tools.length + ' ' + c.name.toLowerCase() + ' tools', 'dt-nav-s dt-nav-all'));
         var chev = h('button', { type: 'button', class: 'dt-chev', 'aria-label': 'Show ' + c.name + ' tools', 'aria-expanded': 'false', onclick: function (e) { e.preventDefault(); e.stopPropagation(); open = !open; sub.hidden = !open; chev.setAttribute('aria-expanded', open); chev.classList.toggle('on', open); } }, DT.icon('chevron-right', 14));
         var row = h('div', { class: 'dt-nav-c', 'data-cat': c.id }, link(catPath(c), [tile(c.id, c.icon, 14), h('span', { class: 'dt-nav-t' }, c.name), h('span', { class: 'dt-count' }, tools.length)], 'dt-nav-i', { 'data-r': catPath(c) }), chev);
         row.sub = sub; row.chev = chev; row.setOpen = function (v) { open = v; sub.hidden = !v; chev.classList.toggle('on', v); chev.setAttribute('aria-expanded', v); };
@@ -1243,6 +1243,7 @@
       h('div', { class: 'dt-fc-b' }, h('div', { class: 'dt-fc-t' }, tile(t.c, t.i, big ? 18 : 16), h('b', null, t.n)), h('p', null, t.d), h('span', { class: 'dt-fc-go' }, 'Open ', DT.icon('arrow-right', 14)))
     ], 'dt-fc' + (big ? ' big' : ''), { style: cs(c) });
   }
+  function popItem(t) { return link(toolPath(t.s), [tile(t.c, t.i, 18), h('span', { class: 'dt-pop-t' }, h('b', null, t.n), h('small', null, t.d))], 'dt-pop-i'); }
   function rowCard(t) { return link(toolPath(t.s), [tile(t.c, t.i, 17), h('span', { class: 'dt-row-t' }, h('b', null, t.n), h('small', null, t.d))], 'dt-row'); }
   function chip(t) { return link(toolPath(t.s), [tile(t.c, t.i, 13), h('span', null, t.n)], 'dt-tchip'); }
   function emptyCard(ic, title, text) { return h('div', { class: 'dt-emptycard' }, DT.icon(ic, 22), h('b', null, title), h('p', null, text)); }
@@ -1250,57 +1251,100 @@
   /* ---- home */
   var POP = ['image-compress', 'pdf-merge', 'image-resize', 'json-formatter', 'pdf-compress', 'remove-background', 'qr-generator', 'word-counter', 'image-convert', 'pdf-to-jpg', 'password-generator', 'base64', 'regex-tester', 'csv-to-json', 'video-to-gif', 'unit-converter'];
   var QUICK = ['photo-editor', 'image-compress', 'pdf-merge', 'pdf-editor', 'csv-studio', 'json-formatter', 'password-generator', 'unit-converter', 'zip-create', 'word-counter', 'audio-trimmer', 'screen-recorder'];
+  var TRY = ['image-compress', 'pdf-merge', 'remove-background', 'json-formatter', 'pdf-sign', 'video-to-gif'];
+  /* the hero's search box: type, see matching tools, open one with Enter */
+  function heroSearch() {
+    var n = C.tools.length, items = [], sel = 0;
+    var input = h('input', { type: 'search', class: 'dt-hs-in', placeholder: 'Search ' + n + ' tools, for example “compress pdf”', 'aria-label': 'Search tools', autocomplete: 'off', spellcheck: 'false', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'dt-hs-list', 'aria-autocomplete': 'list' });
+    var list = h('div', { class: 'dt-hs-list', id: 'dt-hs-list', role: 'listbox', 'aria-label': 'Matching tools', hidden: true });
+    var box = h('div', { class: 'dt-hs' }, h('label', { class: 'dt-hs-f' }, DT.icon('search', 20), input, h('kbd', { title: 'Press / to search' }, '/')), list);
+    function mark() {
+      u.$$('.dt-hs-i', list).forEach(function (a, i) { a.classList.toggle('on', i === sel); a.setAttribute('aria-selected', i === sel ? 'true' : 'false'); });
+      if (items.length) input.setAttribute('aria-activedescendant', 'dt-hs-o' + sel); else input.removeAttribute('aria-activedescendant');
+    }
+    function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); }
+    function draw() {
+      var q = input.value.trim();
+      items = q ? searchTools(q, 7) : [];
+      list.innerHTML = '';
+      if (!q) { close(); return; }
+      if (!items.length) list.appendChild(h('div', { class: 'dt-hs-empty' }, 'No tool matches “' + q + '”. Try a shorter word, or ', link('/tools/', 'browse all ' + n + ' tools'), '.'));
+      items.forEach(function (t, i) {
+        var a = link(toolPath(t.s), [tile(t.c, t.i, 16), h('span', { class: 'dt-hs-t' }, h('b', null, t.n), h('small', null, t.d)), h('span', { class: 'dt-hs-c' }, (catById[t.c] || {}).name)], 'dt-hs-i', { role: 'option', id: 'dt-hs-o' + i, 'aria-selected': 'false' });
+        a.addEventListener('mousemove', function () { if (sel !== i) { sel = i; mark(); } });
+        list.appendChild(a);
+      });
+      list.hidden = false; input.setAttribute('aria-expanded', 'true'); mark();
+    }
+    input.addEventListener('input', function () { sel = 0; draw(); });
+    input.addEventListener('focus', function () { if (input.value.trim()) draw(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); sel = (sel + 1) % items.length; mark(); }
+      else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); sel = (sel - 1 + items.length) % items.length; mark(); }
+      else if (e.key === 'Enter' && items[sel]) { e.preventDefault(); DT.go(toolPath(items[sel].s)); }
+      else if (e.key === 'Escape') { if (input.value) { input.value = ''; draw(); } else input.blur(); }
+    });
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) close(); });
+    return box;
+  }
   function pageHome() {
     setCrumbs([['Home']]); markNav('/');
     setMeta('Dart Browser Tools: ' + C.tools.length + '+ free tools that run in your browser', null);
     var n = C.tools.length;
-    var hero = h('section', { class: 'dt-hero' },
-      h('div', { class: 'dt-hero-l' },
-        h('div', { class: 'dt-pills' }, h('span', { class: 'dt-pill' }, h('i', { class: 'dt-dot' }), 'Dart Browser Tools · runs in your browser'), h('span', { class: 'dt-pill' }, DT.icon('users', 14), DT.USERS + ' users'), h('a', { class: 'dt-pill dt-pill-oss', href: DT.REPO, target: '_blank', rel: 'noopener' }, DT.icon('github', 14), 'Open source · GPL-3.0')),
-        h('a', { class: 'dt-announce', href: siteLink('/browser.html') }, h('span', { class: 'dt-announce-tag' }, 'New'), h('span', null, 'The full Dart Browser is coming ', h('b', null, DT.LAUNCH)), DT.icon('arrow-right', 14)),
-        h('h1', { class: 'dt-h1' }, 'Every tool you need.', h('br'), h('em', null, 'Right in your ', h('mark', null, 'browser.'))),
-        h('p', { class: 'dt-lede' }, h('b', null, 'Images. PDFs. Data. Code. Files. Media.'), ' All processed on this device — your files never leave it.'),
-        h('p', { class: 'dt-sub' }, n + ' free tools to edit photos, compress images, merge and sign PDFs, clean up data, format code and convert files. No sign-up, no install, and it keeps working offline.'),
-        h('div', { class: 'dt-hero-a' }, link('/tools/', [DT.icon('layout-grid', 16), h('span', null, 'Browse all ' + n + ' tools')], 'dt-btn primary lg'), h('a', { class: 'dt-btn lg', href: DT.REPO, target: '_blank', rel: 'noopener' }, DT.icon('github', 16), h('span', null, 'Star on GitHub')))),
-      dropAnything());
-    var quick = h('section', { class: 'dt-quick', 'aria-label': 'Popular tools' }, QUICK.map(function (s) { return bySlug[s]; }).filter(Boolean).map(function (t) { return link(toolPath(t.s), [tile(t.c, t.i, 18), h('span', null, t.n)], 'dt-qt'); }));
+    var hero = h('section', { class: 'dt-hx' },
+      h('div', { class: 'dt-hx-l' },
+        h('ul', { class: 'dt-hx-facts', 'aria-label': 'About Dart Browser Tools' },
+          h('li', null, DT.icon('users', 15), h('span', null, h('b', null, DT.USERS), ' people use Dart Tools')),
+          h('li', null, h('a', { href: DT.REPO, target: '_blank', rel: 'noopener' }, DT.icon('github', 15), h('span', null, 'Open source, GPL-3.0'))),
+          h('li', null, h('a', { href: siteLink('/browser.html') }, h('i', { class: 'dt-dot' }), h('span', null, 'The full Dart Browser arrives in ', h('b', null, DT.LAUNCH))))),
+        h('h1', { class: 'dt-hx-h' }, 'Every tool you need, right in your browser.'),
+        h('p', { class: 'dt-hx-p' }, n + ' free tools for images, PDFs, data, code, files and media. They run on this device, so nothing you open is ever uploaded.'),
+        heroSearch(),
+        h('div', { class: 'dt-hx-try' }, h('span', null, 'Popular'), TRY.map(function (s) { return bySlug[s]; }).filter(Boolean).map(function (t) { return link(toolPath(t.s), [tile(t.c, t.i, 13), h('span', null, t.n)], 'dt-try'); }))),
+      h('div', { class: 'dt-hx-r' }, dropAnything()),
+      h('div', { class: 'dt-hx-glow', 'aria-hidden': 'true' }));
+    var quick = QUICK.map(function (s) { return bySlug[s]; }).filter(Boolean);
+    var popular = h('section', { class: 'dt-hsec', 'aria-labelledby': 'h-popular' },
+      h('div', { class: 'dt-hsec-h' }, h('h2', { id: 'h-popular' }, 'Popular tools'), link('/tools/', 'See all ' + n, 'dt-hsec-more')),
+      h('div', { class: 'dt-pop' }, quick.map(popItem)));
     var recent = u.store.get('recent', []).map(function (s) { return bySlug[s]; }).filter(Boolean).slice(0, 8);
     var favs = u.store.get('fav', []).map(function (s) { return bySlug[s]; }).filter(Boolean).slice(0, 8);
-    var yours = h('section', { class: 'dt-sec dt-two' },
-      h('div', null, h('div', { class: 'dt-sec-h line' }, h('h2', null, 'Recent tools'), link('/recent/', 'All →', 'dt-more')), recent.length ? h('div', { class: 'dt-tchips' }, recent.map(chip)) : emptyCard('history', 'Nothing here yet', 'Tools you open show up here so you can pick up where you left off. Only tool names are kept, in this browser.')),
-      h('div', null, h('div', { class: 'dt-sec-h line' }, h('h2', null, 'Your tools'), link('/favorites/', 'All →', 'dt-more')), favs.length ? h('div', { class: 'dt-tchips' }, favs.map(chip)) : emptyCard('star', 'Pin your favourites', 'Tap the star on any tool to keep it here. Favourites are stored in this browser.')));
-    var pop = POP.map(function (s) { return bySlug[s]; }).filter(Boolean);
-    var most = h('section', { class: 'dt-sec dt-most' },
-      h('div', { class: 'dt-most-h' }, h('div', { class: 'dt-kicker' }, 'Curated'), h('h2', { class: 'dt-big' }, 'Most used'), h('p', null, 'The tools people reach for every day. Hand-picked — we don’t track usage.')),
-      h('ol', { class: 'dt-most-l' }, pop.map(function (t, i) { return h('li', null, link(toolPath(t.s), [h('span', { class: 'dt-most-n' }, u.pad(i + 1, 2)), tile(t.c, t.i, 16), h('span', { class: 'dt-most-t' }, h('b', null, t.n), h('small', null, (catById[t.c] || {}).name))])); })));
-    var browse = h('section', { class: 'dt-sec' }, h('div', { class: 'dt-sec-h line' }, h('h2', null, 'Browse ' + n + ' tools')),
-      h('div', { class: 'dt-catmini' }, C.cats.map(function (c) { return link(catPath(c), [h('div', { class: 'dt-cm-top' }, tile(c.id, c.icon, 18), h('b', null, (byCat[c.id] || []).length)), h('span', null, c.name)], 'dt-cm', { style: cs(c) }); })));
-    var sections = C.cats.map(function (c, i) { return catSection(c, i); });
-    u.add(view, [h('div', { class: 'dt-page' }, hero, quick, yours, most, browse, sections, ossBand(), whyBlock())]);
+    var yours = recent.length || favs.length ? h('section', { class: 'dt-hsec dt-yours', 'aria-labelledby': 'h-yours' },
+      h('div', { class: 'dt-hsec-h' }, h('h2', { id: 'h-yours' }, 'Pick up where you left off'), link(favs.length ? '/favorites/' : '/recent/', favs.length ? 'Your favourites' : 'All recent tools', 'dt-hsec-more')),
+      h('div', { class: 'dt-tchips' }, favs.map(chip), recent.filter(function (t) { return favs.indexOf(t) < 0; }).map(chip))) : null;
+    var dir = h('section', { class: 'dt-hsec dt-dir', id: 'categories', 'aria-labelledby': 'h-dir' },
+      h('div', { class: 'dt-hsec-h' }, h('h2', { id: 'h-dir' }, 'Browse by category'), h('span', { class: 'dt-hsec-note' }, n + ' tools in ' + C.cats.length + ' categories')),
+      h('nav', { class: 'dt-dir-idx', 'aria-label': 'Categories' }, C.cats.map(function (c) { return link(catPath(c), [tile(c.id, c.icon, 15), h('span', null, c.name), h('small', null, (byCat[c.id] || []).length)], 'dt-dir-chip'); })),
+      C.cats.map(catBand));
+    u.add(view, [h('div', { class: 'dt-page dt-home' }, hero, yours, popular, dir, ossBand(), whyBlock())]);
+    var slash = function (e) {
+      var inp = u.$('.dt-hs-in');
+      if (e.key === '/' && inp && !/input|textarea|select/i.test(e.target.tagName) && !e.target.isContentEditable) { e.preventDefault(); e.stopImmediatePropagation(); inp.focus(); }
+    };
+    document.addEventListener('keydown', slash, true);
+    DT.cleanup = function () { document.removeEventListener('keydown', slash, true); };
   }
-  function catSection(c, i) {
-    var tools = byCat[c.id] || [], feat = featuredOf(c, 3), rest = [], pools = (c.groups && c.groups.length ? c.groups.map(function (g, gi) { return tools.filter(function (t) { return t.g === gi && feat.indexOf(t) < 0; }); }) : [tools.filter(function (t) { return feat.indexOf(t) < 0; })]);
-    pools.forEach(function (p) { p.sort(function (a, b) { return (b.f || 0) - (a.f || 0) || (POP.indexOf(b.s) >= 0) - (POP.indexOf(a.s) >= 0); }); });
-    for (var r = 0; rest.length < 7 && r < 20; r++) pools.forEach(function (p) { if (p[r] && rest.length < 7) rest.push(p[r]); });
-    return h('section', { class: 'dt-catsec' + (i % 3 === 1 ? ' band' : ''), style: cs(c), id: 'sec-' + c.id },
-      h('div', { class: 'dt-catsec-h' },
-        h('div', { class: 'dt-catsec-hl' }, h('div', { class: 'dt-kicker' }, h('span', { class: 'dt-num' }, u.pad(i + 1, 2)), ' ', c.name), h('h2', { class: 'dt-big' }, catTitle(c)), h('p', null, c.blurb)),
-        h('div', { class: 'dt-catsec-n' }, h('b', null, tools.length), h('small', null, 'tools')),
-        link(catPath(c), DT.icon('arrow-right', 20), 'dt-catsec-go', { 'aria-label': 'All ' + c.name + ' tools' })),
-      h('div', { class: 'dt-feat3' }, feat.map(function (t, k) { return featCard(t, k === 0); })),
-      h('div', { class: 'dt-rows' }, rest.map(rowCard), link(catPath(c), [h('b', null, 'All ' + tools.length + ' ' + c.name + ' tools'), DT.icon('arrow-right', 18)], 'dt-rowall')));
+  /* one row per category: what it covers, and the tools people open most */
+  function catBand(c) {
+    var tools = byCat[c.id] || [], top = featuredOf(c, 9);
+    return h('section', { class: 'dt-band', style: cs(c), id: 'sec-' + c.id, 'aria-labelledby': 'h-' + c.id },
+      h('div', { class: 'dt-band-h' },
+        tile(c.id, c.icon, 20),
+        h('div', null, h('h3', { id: 'h-' + c.id }, link(catPath(c), catTitle(c))), h('p', null, c.blurb)),
+        link(catPath(c), ['All ' + tools.length, h('span', { class: 'dt-vh' }, ' ' + catTitle(c).toLowerCase())], 'dt-band-all')),
+      h('ul', { class: 'dt-band-l' }, top.map(function (t) { return h('li', null, link(toolPath(t.s), [DT.icon(t.i, 16), h('span', null, t.n)])); })));
   }
   function ossBand() {
     return h('section', { class: 'dt-ossband' },
-      h('div', { class: 'dt-ossband-t' }, h('div', { class: 'dt-kicker' }, DT.icon('github', 14), ' Open source'), h('h2', { class: 'dt-big' }, 'Built in the open.'), h('p', null, 'Every tool is free software under the GPL-3.0 licence. Read the code your browser runs, host your own copy, or help build the next tool.')),
-      h('div', { class: 'dt-ossband-a' }, h('a', { class: 'dt-btn lg', href: DT.REPO, target: '_blank', rel: 'noopener' }, DT.icon('github', 16), h('span', null, 'View on GitHub')), link('/tools-open-source/', [DT.icon('scale', 16), h('span', null, 'Licence & credits')], 'dt-btn lg dt-btn-inv')));
+      h('div', { class: 'dt-ossband-t' }, h('h2', { class: 'dt-big' }, 'Built in the open.'), h('p', null, 'Every tool is free software under the GPL-3.0 licence. Read the code your browser runs, host your own copy, or help build the next tool.')),
+      h('div', { class: 'dt-ossband-a' }, h('a', { class: 'dt-btn lg', href: DT.REPO, target: '_blank', rel: 'noopener' }, DT.icon('github', 16), h('span', null, 'View the code on GitHub')), link('/tools-open-source/', [DT.icon('scale', 16), h('span', null, 'Licence and credits')], 'dt-btn lg dt-btn-inv')));
   }
   function whyBlock() {
-    var items = [['cloud-off', 'Nothing is uploaded', 'Files, text and images are processed by your own browser. There is no server that receives them.'],
-      ['wifi-off', 'Works offline', 'After the first visit the tools are cached on your device. Save every tool for offline use in Settings.'],
+    var items = [['cloud-off', 'Nothing is uploaded', 'Files, text and images are processed by your own browser. No server ever receives them.'],
+      ['wifi-off', 'Works offline', 'After your first visit the tools are cached on your device. Save every tool for offline use in Settings.'],
       ['user-x', 'No account, no tracking', 'No cookies, analytics or ads. Favourites and recent tools stay in your browser.'],
-      ['zap', 'Fast on any device', 'Each tool loads only the code it needs, so even big image and PDF jobs start in a blink.']];
-    return h('section', { class: 'dt-sec dt-why' }, items.map(function (i) { return h('div', { class: 'dt-why-i' }, DT.icon(i[0], 20), h('h3', null, i[1]), h('p', null, i[2])); }));
+      ['zap', 'Fast on any device', 'Each tool loads only the code it needs, so big image and PDF jobs start right away.']];
+    return h('section', { class: 'dt-why', 'aria-label': 'Why Dart Browser Tools' }, items.map(function (i) { return h('div', { class: 'dt-why-i' }, h('span', { class: 'dt-why-ic' }, DT.icon(i[0], 18)), h('h3', null, i[1]), h('p', null, i[2])); }));
   }
 
   var DROP_MAP = [
@@ -1375,13 +1419,13 @@
   function pageAll() {
     setCrumbs([['Home', '/'], ['All tools']]); markNav('/tools/');
     setMeta('All ' + C.tools.length + ' tools · Dart Browser Tools');
-    var q = h('input', { type: 'search', class: 'dt-filter', placeholder: 'Filter ' + C.tools.length + ' tools…' });
+    var q = h('input', { type: 'search', class: 'dt-filter', placeholder: 'Filter ' + C.tools.length + ' tools…', 'aria-label': 'Filter all tools' });
     var body = h('div');
     function draw() {
       var s = q.value.trim(); body.innerHTML = '';
       var list = s ? searchTools(s, 999) : null;
       if (list) { body.appendChild(list.length ? grid(list) : h('div', { class: 'dt-empty' }, 'No tools match “' + s + '”.')); return; }
-      C.cats.forEach(function (c) { body.appendChild(h('section', { class: 'dt-sec', id: 'c-' + c.id }, h('div', { class: 'dt-sec-h' }, h('h2', null, tile(c.id, c.icon, 16), ' ', c.name), link(catPath(c), (byCat[c.id] || []).length + ' tools →', 'dt-more')), grid(byCat[c.id] || [], 'compact'))); });
+      C.cats.forEach(function (c) { body.appendChild(h('section', { class: 'dt-sec', id: 'c-' + c.id }, h('div', { class: 'dt-sec-h' }, h('h2', null, tile(c.id, c.icon, 16), ' ', c.name), link(catPath(c), 'Open ' + c.name.toLowerCase() + ' (' + (byCat[c.id] || []).length + ')', 'dt-more')), grid(byCat[c.id] || [], 'compact'))); });
     }
     q.addEventListener('input', u.debounce(draw, 100));
     u.add(view, h('div', { class: 'dt-page' }, h('div', { class: 'dt-phead' }, h('h1', { class: 'dt-h2' }, 'All tools'), h('p', { class: 'dt-muted' }, C.tools.length + ' tools across ' + C.cats.length + ' categories. Every one runs on this device.')), h('div', { class: 'dt-optbar' }, q), body));
@@ -1397,6 +1441,7 @@
     var popular = POP.map(function (s) { return bySlug[s]; }).filter(function (t) { return t && t.c === c.id && feat.indexOf(t) < 0; });
     tools.forEach(function (t) { if (popular.length < 8 && feat.indexOf(t) < 0 && popular.indexOf(t) < 0 && t.f) popular.push(t); });
     tools.forEach(function (t) { if (popular.length < 8 && feat.indexOf(t) < 0 && popular.indexOf(t) < 0) popular.push(t); });
+    var top = feat.concat(popular).slice(0, 6);
     var q = h('input', { type: 'search', class: 'dt-filter', placeholder: 'Filter ' + tools.length + ' tools', 'aria-label': 'Filter ' + c.name + ' tools' });
     var state = { sort: 'group', group: -1 };
     var sortBar = h('div', { class: 'dt-chipbar' }, h('span', { class: 'dt-chipbar-l' }, 'Sort'), [['group', 'By group'], ['az', 'A–Z'], ['recent', 'Recently used']].map(function (o) { return h('button', { type: 'button', class: 'dt-chip' + (state.sort === o[0] ? ' on' : ''), 'data-k': o[0], onclick: function () { state.sort = o[0]; u.$$('.dt-chip', sortBar).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === o[0]); }); draw(); } }, o[1]); }));
@@ -1415,15 +1460,13 @@
       } else g.appendChild(grid(list));
     }
     q.addEventListener('input', u.debounce(draw, 80));
-    u.add(view, h('div', { class: 'dt-page' },
+    u.add(view, h('div', { class: 'dt-page dt-catpage' },
       h('section', { class: 'dt-cathero', style: cs(c) },
-        h('div', { class: 'dt-cathero-k' }, h('span', { class: 'dt-num' }, u.pad(idx, 2)), ' Category'),
         h('h1', { class: 'dt-h1 sm' }, catTitle(c)),
         h('p', { class: 'dt-lede' }, c.blurb),
         h('div', { class: 'dt-pills' }, h('span', { class: 'dt-pill dark' }, tools.length + ' tools'), groups.length > 1 ? h('span', { class: 'dt-pill' }, groups.length + ' groups') : null, h('span', { class: 'dt-pill' }, h('i', { class: 'dt-dot' }), 'Everything runs locally')),
         h('div', { class: 'dt-cathero-ic' }, DT.icon(c.icon, 160))),
-      feat.length ? h('section', { class: 'dt-sec' }, h('div', { class: 'dt-sec-h line' }, h('h2', null, 'Featured')), h('div', { class: 'dt-feat3' }, feat.map(function (t, k) { return featCard(t, k === 0); }))) : null,
-      popular.length ? h('section', { class: 'dt-sec' }, h('div', { class: 'dt-sec-h line' }, h('h2', null, 'Popular')), h('div', { class: 'dt-rows' }, popular.map(rowCard))) : null,
+      top.length ? h('section', { class: 'dt-sec' }, h('div', { class: 'dt-sec-h line' }, h('h2', null, 'Most used')), h('div', { class: 'dt-pop' }, top.map(popItem))) : null,
       h('section', { class: 'dt-sec' }, h('div', { class: 'dt-sec-h line' }, h('h2', null, 'All ' + catTitle(c).toLowerCase().replace(/^pdf/, 'PDF')), q), sortBar, groupBar, g)));
     draw();
   }
@@ -1515,7 +1558,7 @@
       body,
       info,
       h('section', { class: 'dt-sec dt-tfoot' },
-        h('div', { class: 'dt-sec-h line' }, h('h2', null, 'Related tools'), link(catPath(c), 'All ' + c.name.toLowerCase() + ' tools →', 'dt-more')), grid(related.slice(0, 6), 'compact'))));
+        h('div', { class: 'dt-sec-h line' }, h('h2', null, 'Related tools'), link(catPath(c), 'All ' + c.name.toLowerCase() + ' tools', 'dt-more')), grid(related.slice(0, 6), 'compact'))));
     loadPages().then(function () {
       var kind = t.y === 1 ? 'files' : t.y === 2 ? 'custom' : 'text', ctx = pageCtx();
       var kws = (t.k || '').split(/\s+/).filter(function (w, i, a) { return w.length > 2 && a.indexOf(w) === i; }).slice(0, 8);
@@ -1523,7 +1566,7 @@
       u.add(info, [
         h('h2', { class: 'dt-h3' }, 'How to use ' + t.n),
         h('div', { class: 'dt-steps' }, DT.howTo(kind).map(function (st, i) { return h('div', { class: 'dt-step' }, h('span', { class: 'dt-step-n' }, i + 1), h('b', null, st[0]), h('p', null, st[1])); })),
-        kws.length ? h('p', { class: 'dt-also' }, h('b', null, 'Also useful for: '), kws.join(' · ')) : null,
+        kws.length ? h('p', { class: 'dt-also' }, h('b', null, 'Also useful for '), kws.map(function (k) { return h('span', { class: 'dt-also-k' }, k); })) : null,
         h('div', { class: 'dt-checks' }, h('span', null, DT.icon('check', 15), 'Free, no sign-up or watermark'), h('span', null, DT.icon('check', 15), 'Files never leave your device'), h('span', null, DT.icon('check', 15), 'Works offline'), h('a', { href: DT.REPO, target: '_blank', rel: 'noopener' }, DT.icon('github', 15), 'Open source (GPL-3.0)')),
         h('h2', { class: 'dt-h3' }, 'Frequently asked questions'), faq]);
     }, function () {});
