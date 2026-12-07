@@ -1,0 +1,1 @@
+BIP-0039 English wordlist from https://github.com/bitcoin/bips (BSD-2-Clause per the BIP repository licensing).
