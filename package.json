@@ -1,0 +1,16 @@
+{
+  "name": "dart-browser-tools",
+  "version": "31.0.0",
+  "description": "670+ free tools for images, PDFs, data, code, files and media that run entirely in the browser. No uploads, works offline.",
+  "license": "GPL-3.0-only",
+  "homepage": "https://dartbrowser.com/tools/",
+  "repository": { "type": "git", "url": "https://github.com/dartbrowser/dart-browser-tools.git" },
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/check.mjs && node build.mjs",
+    "serve": "python3 -m http.server 8080 --directory dist"
+  }
+}

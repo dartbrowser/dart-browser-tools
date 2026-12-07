@@ -1,0 +1,77 @@
+# Dart Browser — Website v31 · Dart Browser Tools (__N__ tools)
+
+Static site. Drop this folder (or the zip) on Netlify — no build step, no server
+code, no environment variables.
+
+## What changed in v31
+
+The root of dartbrowser.com is now a new **Dart Browser Tools** app with
+**__N__ tools** in 13 categories, laid out like a desktop app: a category
+sidebar, `Ctrl K` search, a "Drop anything" box that suggests the right tool
+for a file or pasted text, favourites, recent tools, dark mode and an offline
+mode. Tool URLs from earlier versions of the site (e.g. `/json-prettify`) 301-redirect
+to their new pages (see `_redirects`).
+
+Every tool runs **in the visitor's browser**. Files are read with the File API
+and processed with Canvas, Web Crypto, Web Audio, MediaRecorder and a few
+bundled open-source libraries. Nothing is uploaded and no third-party host is
+contacted — fonts, icons and libraries are all served from this folder.
+
+| Category | URL | Tools |
+| --- | --- | --- |
+__CATS__
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `/` (`index.html`) | Tools home (hero, Drop anything, popular, categories) |
+| `/tools/` | All tools |
+| `/tools/<slug>/` | One tool. Each page is pre-rendered with its own title, description, canonical URL and JSON-LD |
+| `/<category>-tools/` | Category pages, e.g. `/pdf-tools/` |
+| `/recent/`, `/favorites/`, `/settings/`, `/about-tools/` | App pages |
+| `app/core.js` | App shell, router, search, and the shared tool engine (text, form, units, image, files, reference kinds) |
+| `app/tools/*.js` | Tool implementations, one file per area, loaded only when a tool from it is opened |
+| `app/catalog.js`, `app/icons.js` | Generated tool index and the Lucide icon subset |
+| `app/vendor/` | Bundled libraries + licence texts (pdf-lib, PDF.js, JSZip, qrcode-generator, jsQR, JsBarcode, js-yaml, Papa Parse, bcrypt.js, marked, gifenc, docx, Prettier, lamejs) |
+| `app/fonts/` | Inter Tight, Lora, DM Mono (SIL OFL), self-hosted |
+| `sw.js` | Service worker: caches the app for offline use; ignores the marketing pages |
+| `browser.html` and the other `*.html` | The Dart Browser marketing site, unchanged except the footer link to the tools credits |
+
+The app also works when `index.html` is opened straight from disk (`file://`):
+it switches to hash URLs (`index.html#/tools/json-formatter/`).
+
+## Source and licence
+
+The tools app is free software under the GNU General Public License v3.0.
+Source: https://github.com/dartbrowser/dart-browser-tools
+
+## Good to know
+
+- **Video tools** (trim, crop, compress, resize, rotate, speed, watermark, subtitles, merge, add music) re-encode with the browser's own `MediaRecorder`, so they run in real time — a 1-minute clip takes about a minute, and the tab should stay in front. Output is MP4 where the browser can record it (Chrome/Edge 126+, Safari) and WebM otherwise. Video to GIF, frame extraction, contact sheets and screenshots work by seeking and are much faster.
+- **Audio tools** decode with Web Audio and save WAV (built in) or MP3 (lamejs, LGPL-3.0, shipped unmodified as `app/vendor/lame.min.js`).
+- **PDF protection** writes standard AES-128 encryption. Unlock removes RC4/AES-128 passwords losslessly; AES-256 files are unlocked by re-rendering pages (text becomes images).
+- **Redact PDF** flattens redacted pages to images so the hidden text is really gone; other pages are untouched.
+- **Microphone, camera and screen** tools need `https://` (Netlify) or `localhost`; they don't work from `file://`.
+- **Text to Speech** hides cloud voices by default, because those send text to the browser vendor.
+- **HEIC to JPG** only works in browsers that can open HEIC (Safari).
+
+## Adding a tool
+
+Tools are declared in `app/tools/<area>.js`:
+
+```js
+DT.module('text', 'text', function (T, u, ui) {
+  T('reverse-text', 'Reverse Text', 'Reverse the characters of any text', {
+    type: 'text',                      // text | gen | form | units | image | files | ref | custom
+    opts: ['words|Reverse word order instead|c|0'],
+    fn: function (s, o) { return o.words ? s.split(/\s+/).reverse().join(' ') : [...s].reverse().join(''); }
+  });
+});
+```
+
+The catalog, icons and pre-rendered pages are generated from these files by the
+build script kept with the source (`build.mjs`); the zip already contains its
+output, so deployment needs nothing but the folder.
+
+Version __VERSION__.
