@@ -16,7 +16,7 @@ const OUT = path.resolve(process.env.OUT || path.join(B, 'dist'));
 const VENDOR = path.resolve(process.env.VENDOR || path.join(B, 'vendor'));
 const LUCIDE = path.resolve(process.env.LUCIDE || path.join(VENDOR, 'lucide'));
 const ORIGIN = 'https://dartbrowser.com';
-const VERSION = '31.0';
+const VERSION = '31.1';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 export const CATS = [
@@ -209,7 +209,7 @@ function write(p, s) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.wr
 // ---------------------------------------------------------------- the site header + footer, as plain links (no-JS and crawlers)
 const siteHref = (rel, p) => HAS_SITE ? rel + p : 'https://dartbrowser.com/' + p;
 function staticNav(rel) {
-  const L = [['Tools', rel + 'index.html'], ['Dart Browser', siteHref(rel, 'browser.html')], ['Product', siteHref(rel, 'product.html')], ['Features', siteHref(rel, 'features.html')], ['Research', siteHref(rel, 'research.html')], ['Pricing', siteHref(rel, 'pricing.html')], ['Blog', siteHref(rel, 'blog.html')], ['About', siteHref(rel, 'about.html')], ['Security', siteHref(rel, 'security.html')], ['Contact', siteHref(rel, 'contact.html')], ['Download Private Beta', siteHref(rel, 'private-beta.html')]];
+  const L = [['Tools', rel + 'index.html'], ['DartBox', siteHref(rel, 'dartbox.html')], ['Dart Browser', siteHref(rel, 'browser.html')], ['Product', siteHref(rel, 'product.html')], ['Features', siteHref(rel, 'features.html')], ['Research', siteHref(rel, 'research.html')], ['Pricing', siteHref(rel, 'pricing.html')], ['Blog', siteHref(rel, 'blog.html')], ['About', siteHref(rel, 'about.html')], ['Security', siteHref(rel, 'security.html')], ['Contact', siteHref(rel, 'contact.html')], ['Download Private Beta', siteHref(rel, 'private-beta.html')]];
   return `<nav class="dt-pre-nav" aria-label="Dart Browser website">${L.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join(' · ')}</nav>`;
 }
 function staticFoot(rel) {
@@ -319,7 +319,7 @@ function main() {
   }
   // app
   cpdir(path.join(B, 'app'), path.join(OUT, 'app'));
-  cpdir(VENDOR, path.join(OUT, 'app/vendor'), (s) => !['fonts', 'lucide'].includes(path.relative(VENDOR, s).split(path.sep)[0]));
+  cpdir(VENDOR, path.join(OUT, 'app/vendor'), (s) => !['fonts', 'lucide', 'lucide-icons.json'].includes(path.relative(VENDOR, s).split(path.sep)[0]));
   cpdir(path.join(VENDOR, 'fonts'), path.join(OUT, 'app/fonts'));
   cp(path.join(VENDOR, 'bip39-english.txt'), path.join(OUT, 'app/data/bip39-english.txt'));
   fs.rmSync(path.join(OUT, 'app/vendor/bip39-english.txt'), { force: true });
@@ -409,6 +409,7 @@ function main() {
   redirects.push('', '# Short category URLs');
   for (const c of CATS) if (!['security'].includes(c.id) && c.id !== c.path) redirects.push(`/${c.id}  /${c.path}/  301`);
   redirects.push('/home  /  301', '/all  /tools/  301', '/tool/*  /tools/:splat  301');
+  if (HAS_SITE) redirects.push('', '# DartBox short links', '/dartbox  /dartbox.html  301', '/dartbox/  /dartbox.html  301', '/dartbox/build  /dartbox-build.html  301', '/dartbox/build/  /dartbox-build.html  301');
   write(path.join(OUT, '_redirects'), redirects.join('\n') + '\n');
 
   write(path.join(OUT, '_headers'), `/*
@@ -456,7 +457,7 @@ function main() {
   write(path.join(OUT, 'sw.js'), fs.readFileSync(path.join(B, 'sw.template.js'), 'utf8').replace('__VERSION__', VERSION).replace('__SHELL__', JSON.stringify(shell)).replace('__ROUTES__', JSON.stringify(appRoutes)));
 
   // README
-  write(path.join(OUT, 'humans.txt'), '/* TEAM */\nDart Browser Tools: Dart Browser\nSite: https://dartbrowser.com\nSource: https://github.com/dartbrowser/dart-browser-tools (GPL-3.0)\nContact: team@dartbrowser.com\n\n/* SITE */\nStandards: HTML, CSS, JavaScript\nComponents: see /about-tools/ for the open-source libraries used\n');
+  write(path.join(OUT, 'humans.txt'), '/* TEAM */\nDart Browser Tools: Dart Browser\nSite: https://dartbrowser.com\nSource: https://github.com/dartbrowser/dart-browser-tools (GPL-3.0)\nDartBox: https://dartbrowser.com/dartbox.html, source at https://github.com/dartbrowser/dartbox (Apache-2.0)\nContact: team@dartbrowser.com\n\n/* SITE */\nStandards: HTML, CSS, JavaScript\nComponents: see /about-tools/ for the open-source libraries used\n');
   write(path.join(OUT, 'README.md'), fs.readFileSync(path.join(B, 'README.template.md'), 'utf8').replace(/__N__/g, n).replace('__CATS__', CATS.map((c) => `| ${c.name} | \`/${c.path}/\` | ${counts[c.id] || 0} |`).join('\n')).replace('__VERSION__', VERSION));
 
   if (WARN.length) console.warn('OPTION WARNINGS:\n  ' + WARN.join('\n  '));

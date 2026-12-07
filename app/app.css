@@ -963,3 +963,60 @@ html.dark .dt-hx-glow { opacity: .13; }
 .dt-nav-all { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); }
 .dt-sf-ok { margin: 10px 0 0; font-size: 13.5px; color: var(--ok); }
 .dt-sf-ok:empty { display: none; }
+
+/* ---------- DartBox (v31.1): menu badge, sidebar card, home section, six footer columns */
+.dt-snav-new { display: inline-flex; align-items: center; margin-left: 1px; padding: 2px 6px 1px; border-radius: 6px; background: var(--ink); color: var(--paper); font: 600 10.5px/1.3 var(--sans); letter-spacing: .01em; }
+@container (max-width: 1040px) { .dt-snav-new { display: none; } }
+
+.dt-box { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line-2); color: var(--ink); text-decoration: none; }
+.dt-box:hover { border-color: var(--line-3); }
+.dt-box span { flex: 1; display: flex; flex-direction: column; line-height: 1.2; }
+.dt-box b { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13.5px; }
+.dt-box b i { font: 600 9.5px/1.3 var(--sans); font-style: normal; padding: 1px 5px; border-radius: 5px; background: var(--ink); color: var(--paper); }
+.dt-box small { font: 400 12px/1.3 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.dt-fam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.dt-fam { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.dt-fam-vis { padding: 22px 22px 0; background: linear-gradient(160deg, color-mix(in srgb, var(--c-sky, #D9E7F5) 55%, var(--card)), var(--card) 75%); }
+.dt-fam-browser .dt-fam-vis { background: linear-gradient(160deg, color-mix(in srgb, var(--c-butter, #F4E9C8) 60%, var(--card)), var(--card) 75%); }
+.dt-fam-term, .dt-fam-win { display: grid; gap: 6px; padding: 14px 16px 16px; border-radius: 14px 14px 0 0; min-height: 132px; align-content: start; }
+.dt-fam-term { background: #17171A; color: #ECECEC; box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+.dt-fam-term code { display: block; font: 400 12.5px/1.5 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dt-fam-term code .p { color: #8C8C99; }
+.dt-fam-term code.out { color: #B5E853; }
+.dt-fam-win { background: var(--card); box-shadow: 0 0 0 1px var(--line-2); }
+.dt-fam-dots { display: inline-flex; gap: 6px; margin-bottom: 4px; }
+.dt-fam-dots i { width: 9px; height: 9px; border-radius: 50%; background: #FF5F57; }
+.dt-fam-dots i:nth-child(2) { background: #FEBC2E; }
+.dt-fam-dots i:nth-child(3) { background: #28C840; }
+.dt-fam-url { font: 400 12px/1.4 var(--mono); color: var(--ink-3); margin-bottom: 2px; }
+.dt-fam-url b { color: var(--ink); font-weight: 500; }
+.dt-fam-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); font: 400 12.5px/1.3 var(--mono); color: var(--ink-3); }
+.dt-fam-row b { color: var(--ink); font-weight: 500; }
+.dt-fam-row b.ok { color: var(--ok, #2E7D32); }
+.dt-fam-t { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 24px 24px; }
+.dt-fam-tag { display: inline-flex; align-items: center; gap: 8px; font: 500 13px/1.2 var(--sans); color: var(--ink-2); }
+.dt-fam-t h3 { margin: 2px 0 0; font: 500 clamp(26px, 2.2vw, 32px)/1.05 var(--serif); letter-spacing: -0.03em; }
+.dt-fam-t h3 a { color: inherit; text-decoration: none; }
+.dt-fam-t h3 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.dt-fam-t p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.dt-fam-t p.dt-fam-lede { color: var(--ink); font-size: 16.5px; line-height: 1.45; }
+.dt-fam-a { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+@container (max-width: 860px) { .dt-fam-grid { grid-template-columns: 1fr; } }
+/* side by side, both pictures take the taller one's height so the two texts start level */
+@supports (grid-template-rows: subgrid) {
+  .dt-fam { grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .dt-fam-vis { display: grid; }
+}
+
+.dt-sf-top { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* six link columns: a column with an email address grows to fit it instead of breaking it */
+@container (min-width: 1041px) { .dt-sf-top { grid-template-columns: repeat(6, minmax(min-content, 1fr)); column-gap: 26px; } .dt-sf-top a[href^="mailto:"] { overflow-wrap: normal; } }
+.dt-sf-top > .dt-sf-brand { grid-column: 1 / 6; }
+.dt-sf-top > .dt-sf-seal { grid-column: 6; }
+@container (max-width: 1040px) { .dt-sf-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dt-sf-top > .dt-sf-brand { grid-column: 1 / -1; } }
+@container (max-width: 860px) { .dt-sf-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dt-sf-top > .dt-sf-brand { grid-column: 1 / -1; } }
+
+/* the narrow-screen menu now has four groups (DartBox, Browser, Research, Company), two by two */
+.dt-snav-p.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@container (max-width: 640px) { .dt-snav-more .dt-snav-g:last-child { grid-column: auto; } }

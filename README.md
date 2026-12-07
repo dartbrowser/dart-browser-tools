@@ -3,7 +3,7 @@
 **670+ free tools for images, PDFs, data, code, files and media — and every one of them runs in your browser.**
 Files you drop and text you paste are processed on your device and never uploaded. No account, no tracking, and it keeps working offline.
 
-Live at **[dartbrowser.com](https://dartbrowser.com/)** · made by the team building [Dart Browser](https://dartbrowser.com/browser.html) (full release Q1 2027).
+Live at **[dartbrowser.com](https://dartbrowser.com/)** · made by the team behind [DartBox](https://dartbrowser.com/dartbox.html), disposable computers for AI agents, and [Dart Browser](https://dartbrowser.com/browser.html) (full release Q1 2027).
 
 | Category | Tools | Examples |
 | --- | ---: | --- |

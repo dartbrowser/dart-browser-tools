@@ -3,6 +3,15 @@
 Static site. Drop this folder (or the zip) on Netlify — no build step, no server
 code, no environment variables.
 
+## What changed in v31.1
+
+**DartBox** joins the site: disposable computers for AI agents, open source
+under Apache-2.0 (`dartbox.html`, with a build-from-source guide at
+`dartbox-build.html`). The tools app's header has a DartBox menu, the sidebar a
+DartBox card, the footer a DartBox column, and the home page a "More from Dart"
+section after the popular tools: DartBox first, then Dart Browser, whose full
+release is in Q1 2027. `/dartbox` and `/dartbox/build` redirect to the two pages.
+
 ## What changed in v31
 
 The root of dartbrowser.com is now a new **Dart Browser Tools** app with
@@ -36,6 +45,7 @@ __CATS__
 | `app/vendor/` | Bundled libraries + licence texts (pdf-lib, PDF.js, JSZip, qrcode-generator, jsQR, JsBarcode, js-yaml, Papa Parse, bcrypt.js, marked, gifenc, docx, Prettier, lamejs) |
 | `app/fonts/` | Inter Tight, Lora, DM Mono (SIL OFL), self-hosted |
 | `sw.js` | Service worker: caches the app for offline use; ignores the marketing pages |
+| `dartbox.html`, `dartbox-build.html` | DartBox: the product page and the build-from-source guide |
 | `browser.html` and the other `*.html` | The Dart Browser marketing site, unchanged except the footer link to the tools credits |
 
 The app also works when `index.html` is opened straight from disk (`file://`):

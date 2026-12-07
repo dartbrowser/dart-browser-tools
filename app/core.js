@@ -4,10 +4,11 @@
 (function () {
   'use strict';
   var DT = (window.DT = window.DT || {});
-  DT.version = '31.0';
+  DT.version = '31.1';
   DT.USERS = '100k+';          /* shown above the home heading — keep in line with your analytics */
   DT.LAUNCH = 'Q1 2027';       /* full Dart Browser launch */
   DT.REPO = 'https://github.com/dartbrowser/dart-browser-tools';
+  DT.DARTBOX = 'https://github.com/dartbrowser/dartbox';   /* DartBox: disposable computers for AI agents */
   var me = document.currentScript;
   DT.base = (me && me.src ? me.src : location.href).replace(/app\/core\.js.*$/, '');
   DT.file = location.protocol === 'file:';
@@ -999,6 +1000,9 @@
   var LINKEDIN_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>';
   function siteNavData() {
     return [
+      [['DartBox', h('span', { class: 'dt-snav-new' }, 'New')], [
+        ['DartBox', [['DartBox', '/dartbox.html', 'Disposable computers for AI agents, on your Mac'], ['Build from source', '/dartbox-build.html', 'One command, no Apple Developer account'], ['How it works', '/dartbox.html#how', 'Templates, sessions, and nothing kept'], ['Security limits', '/dartbox.html#limits', 'What it isolates, and what it does not']]],
+        ['Open source', [['Source code', DT.DARTBOX, 'Apache-2.0, built on UTM'], ['Agent guide', DT.DARTBOX + '/blob/main/Documentation/Agents.md', 'Sessions, files, commands and screenshots'], ['Security model', DT.DARTBOX + '/blob/main/Documentation/SecurityModel.md', 'Every layer of isolation, written down'], ['Report a vulnerability', DT.DARTBOX + '/security/advisories/new', 'Privately, on GitHub']]]]],
       ['Browser', [
         ['The browser', [['Dart Browser', '/browser.html', 'Private beta now, full release in ' + DT.LAUNCH], ['Overview', '/product.html', 'How the three layers fit together'], ['All features', '/features.html', 'Every capability, with specs and known limits'], ['Dart Agent', '/product.html#agent', 'A local agent that reads your tabs, not your life'], ['Security layer', '/product.html#security', 'Hardware-bound keys, post-quantum by default']]],
         ['Choose your model', [['Bring your own model', '/product.html#byom', 'Cloud key, local runtime, or company gateway'], ['Security & data', '/security.html', 'Exactly what leaves your machine, and when'], ['Download Private Beta', '/private-beta.html', 'macOS and Windows, Linux in progress'], ['Dart Browser Tools', '/', C.tools.length + ' free tools that run in your browser']]]]],
@@ -1044,6 +1048,7 @@
     });
     /* one menu with every page, for narrow screens */
     compact = [
+      ['DartBox', [['DartBox', '/dartbox.html'], ['Build from source', '/dartbox-build.html'], ['Source code', DT.DARTBOX]]],
       ['Browser', [['Dart Browser', '/browser.html'], ['Overview', '/product.html'], ['All features', '/features.html'], ['Bring your own model', '/product.html#byom'], ['Pricing', '/pricing.html'], ['Download Private Beta', '/private-beta.html']]],
       ['Research', [['Overview', '/research.html'], ['Publications', '/publications.html'], ['People', '/people.html'], ['Open artefacts', '/open-source.html']]],
       ['Company', [['About', '/about.html'], ['Careers', '/careers.html'], ['Blog', '/blog.html'], ['Contact', '/contact.html'], ['Security & data', '/security.html']]]];
@@ -1069,6 +1074,7 @@
     function cp(id) { return catById[id] ? catPath(catById[id]) : '/tools/'; }
     var cols = [
       ['Tools', [['All ' + N + ' tools', '/tools/'], ['Image tools', cp('images')], ['PDF tools', cp('pdf')], ['Developer tools', cp('developer')], ['About the tools', '/about-tools/'], ['FAQ', '/tools-faq/'], ['Source code (GPL-3.0)', DT.REPO]]],
+      ['DartBox', [['DartBox', '/dartbox.html'], ['Build from source', '/dartbox-build.html'], ['How it works', '/dartbox.html#how'], ['What agents can do', '/dartbox.html#agents'], ['Security limits', '/dartbox.html#limits'], ['Source code (Apache-2.0)', DT.DARTBOX]]],
       ['Browser', [['Dart Browser', '/browser.html'], ['Overview', '/product.html'], ['All features', '/features.html'], ['Dart Agent', '/product.html#agent'], ['Security layer', '/product.html#security'], ['Bring your own model', '/product.html#byom'], ['Pricing', '/pricing.html'], ['Private beta', '/private-beta.html']]],
       ['Research', [['Overview', '/research.html'], ['Publications', '/publications.html'], ['People', '/people.html'], ['Open artefacts', '/open-source.html'], ['research@dartbrowser.com', 'mailto:research@dartbrowser.com']]],
       ['Company', [['About', '/about.html'], ['Careers', '/careers.html'], ['Blog', '/blog.html'], ['Contact', '/contact.html']]],
@@ -1095,7 +1101,7 @@
         h('div', { class: 'dt-sf-top' },
           h('div', { class: 'dt-sf-brand' },
             link('/', [h('span', { html: '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="' + LOGO_PATH + '" fill="currentColor"/></svg>' }), h('span', { class: 'dt-sf-logo-t' }, 'Dart')], 'dt-sf-logo', { 'aria-label': 'Dart Browser home' }),
-            h('p', { class: 'dt-sf-tag' }, 'A Chromium browser with a local-first agent and hardware-bound cryptography. Bring your own model.'),
+            h('p', { class: 'dt-sf-tag' }, 'Free tools that run in your browser, disposable computers for your AI agents, and a Chromium browser with a local-first agent.'),
             h('p', { class: 'dt-sf-addr' }, 'Dart Browser', h('br'), 'LG-41, A 2/3, Lusa Tower', h('br'), 'Azadpur', h('br'), 'Delhi 110033, India'),
             h('ul', { class: 'dt-sf-social', 'aria-label': 'Social media' },
               h('li', null, h('a', { href: 'https://github.com/dartbrowser', target: '_blank', rel: 'noopener', 'aria-label': 'Dart Browser on GitHub' }, DT.icon('github', 15), h('span', null, 'GitHub'))),
@@ -1107,7 +1113,7 @@
         h('div', { class: 'dt-sf-bot' },
           h('div', null, h('b', null, 'Copyright'), '© 2025–' + yr + ' Dart Browser'),
           h('div', null, h('b', null, 'Designed and built in'), 'Delhi & SF'),
-          h('div', { class: 'dt-sf-r' }, 'Dart Browser Tools is free software under GPL-3.0. Dart Browser is built on Chromium, an independent open-source project. We are not affiliated with or endorsed by Google.'))),
+          h('div', { class: 'dt-sf-r' }, 'Dart Browser Tools is free software under GPL-3.0. DartBox is free software under Apache-2.0, based on UTM. Dart Browser is built on Chromium, an independent open-source project. We are not affiliated with or endorsed by Google.'))),
       h('div', { class: 'dt-sf-sky', 'aria-hidden': 'true' }, h('div', null, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function () { return h('i'); }))));
   }
 
@@ -1140,6 +1146,7 @@
       }));
     var foot = h('div', { class: 'dt-side-f' },
       h('a', { class: 'dt-oss', href: DT.REPO, target: '_blank', rel: 'noopener' }, DT.icon('github', 18), h('span', null, h('b', null, 'Open source'), h('small', null, 'GPL-3.0 · Star on GitHub')), DT.icon('arrow-up-right', 14)),
+      h('a', { class: 'dt-box', href: siteLink('/dartbox.html') }, DT.icon('box', 17), h('span', null, h('b', null, 'DartBox', h('i', null, 'New')), h('small', null, 'Computers for AI agents')), DT.icon('arrow-up-right', 14)),
       h('a', { class: 'dt-cta', href: siteLink('/browser.html') }, DT.icon('send', 16), h('span', null, h('b', null, 'Dart Browser'), h('small', null, 'Full browser · ' + DT.LAUNCH)), DT.icon('arrow-up-right', 14)),
       h('div', { class: 'dt-side-links' }, link('/about-tools/', 'About'), link('/tools-privacy/', 'Privacy'), link('/tools-terms/', 'Terms'), link('/tools-contact/', 'Contact')));
     u.add(side, [brand, sbtn, h('div', { class: 'dt-side-scroll' }, nav), foot]);
@@ -1305,6 +1312,7 @@
         h('ul', { class: 'dt-hx-facts', 'aria-label': 'About Dart Browser Tools' },
           h('li', null, DT.icon('users', 15), h('span', null, h('b', null, DT.USERS), ' people use Dart Tools')),
           h('li', null, h('a', { href: DT.REPO, target: '_blank', rel: 'noopener' }, DT.icon('github', 15), h('span', null, 'Open source, GPL-3.0'))),
+          h('li', null, h('a', { href: siteLink('/dartbox.html') }, DT.icon('box', 15), h('span', null, h('b', null, 'New:'), ' DartBox, computers for your AI agents'))),
           h('li', null, h('a', { href: siteLink('/browser.html') }, h('i', { class: 'dt-dot' }), h('span', null, 'The full Dart Browser arrives in ', h('b', null, DT.LAUNCH))))),
         h('h1', { class: 'dt-hx-h' }, 'Every tool you need, right in your browser.'),
         h('p', { class: 'dt-hx-p' }, n + ' free tools for images, PDFs, data, code, files and media. They run on this device, so nothing you open is ever uploaded.'),
@@ -1325,7 +1333,7 @@
       h('div', { class: 'dt-hsec-h' }, h('h2', { id: 'h-dir' }, 'Browse by category'), h('span', { class: 'dt-hsec-note' }, n + ' tools in ' + C.cats.length + ' categories')),
       h('nav', { class: 'dt-dir-idx', 'aria-label': 'Categories' }, C.cats.map(function (c) { return link(catPath(c), [tile(c.id, c.icon, 15), h('span', null, c.name), h('small', null, (byCat[c.id] || []).length)], 'dt-dir-chip'); })),
       C.cats.map(catBand));
-    u.add(view, [h('div', { class: 'dt-page dt-home' }, hero, yours, popular, dir, ossBand(), whyBlock())]);
+    u.add(view, [h('div', { class: 'dt-page dt-home' }, hero, yours, popular, familyBand(), dir, ossBand(), whyBlock())]);
     var slash = function (e) {
       var inp = u.$('.dt-hs-in');
       if (e.key === '/' && inp && !/input|textarea|select/i.test(e.target.tagName) && !e.target.isContentEditable) { e.preventDefault(); e.stopImmediatePropagation(); inp.focus(); }
@@ -1342,6 +1350,43 @@
         h('div', null, h('h3', { id: 'h-' + c.id }, link(catPath(c), catTitle(c))), h('p', null, c.blurb)),
         link(catPath(c), ['All ' + tools.length, h('span', { class: 'dt-vh' }, ' ' + catTitle(c).toLowerCase())], 'dt-band-all')),
       h('ul', { class: 'dt-band-l' }, top.map(function (t) { return h('li', null, link(toolPath(t.s), [DT.icon(t.i, 16), h('span', null, t.n)])); })));
+  }
+  /* the rest of the family, after the tools: DartBox, then the browser */
+  function familyBand() {
+    var dots = function () { return h('span', { class: 'dt-fam-dots' }, h('i'), h('i'), h('i')); };
+    var box = h('article', { class: 'dt-fam dt-fam-box', 'aria-labelledby': 'h-dartbox' },
+      h('div', { class: 'dt-fam-vis', 'aria-hidden': 'true' },
+        h('div', { class: 'dt-fam-term' }, dots(),
+          h('code', null, h('span', { class: 'p' }, '$ '), 'dartctl session create "Ubuntu Agent"'),
+          h('code', { class: 'out' }, 'agent-7f3c · disposable · nothing of yours shared'),
+          h('code', null, h('span', { class: 'p' }, '$ '), 'dartctl session destroy agent-7f3c'),
+          h('code', { class: 'out' }, 'deleted · template untouched'))),
+      h('div', { class: 'dt-fam-t' },
+        h('span', { class: 'dt-fam-tag' }, h('i', { class: 'dt-dot' }), 'New · Open source'),
+        h('h3', { id: 'h-dartbox' }, h('a', { href: siteLink('/dartbox.html') }, 'DartBox')),
+        h('p', { class: 'dt-fam-lede' }, 'Disposable computers for your AI agents, on the Mac you already have.'),
+        h('p', null, 'Every agent gets its own virtual machine, with root, a terminal and a desktop, and none of your files, clipboard or devices. When the work is done, the whole machine is thrown away.'),
+        h('div', { class: 'dt-fam-a' },
+          h('a', { class: 'dt-btn primary', href: siteLink('/dartbox.html') }, h('span', null, 'Meet DartBox'), DT.icon('arrow-right', 15)),
+          h('a', { class: 'dt-btn', href: siteLink('/dartbox-build.html') }, h('span', null, 'Build from source')))));
+    var browser = h('article', { class: 'dt-fam dt-fam-browser', 'aria-labelledby': 'h-dbrowser' },
+      h('div', { class: 'dt-fam-vis', 'aria-hidden': 'true' },
+        h('div', { class: 'dt-fam-win' }, dots(),
+          h('div', { class: 'dt-fam-url' }, 'dart://agent / ', h('b', null, 'research task')),
+          h('div', { class: 'dt-fam-row' }, h('span', null, 'model'), h('b', null, 'Llama 3.3 70B · local')),
+          h('div', { class: 'dt-fam-row' }, h('span', null, 'identity'), h('b', null, 'in the security chip')),
+          h('div', { class: 'dt-fam-row' }, h('span', null, 'sent to the cloud'), h('b', { class: 'ok' }, '0 bytes')))),
+      h('div', { class: 'dt-fam-t' },
+        h('span', { class: 'dt-fam-tag' }, h('i', { class: 'dt-dot' }), 'Private beta · Full release ' + DT.LAUNCH),
+        h('h3', { id: 'h-dbrowser' }, h('a', { href: siteLink('/browser.html') }, 'Dart Browser')),
+        h('p', { class: 'dt-fam-lede' }, 'A Chromium browser with a local-first agent and hardware-bound cryptography.'),
+        h('p', null, 'Bring your own model. The agent runs on your machine, your identity lives in your device’s security chip, and we never mark up your inference.'),
+        h('div', { class: 'dt-fam-a' },
+          h('a', { class: 'dt-btn primary', href: siteLink('/browser.html') }, h('span', null, 'See Dart Browser'), DT.icon('arrow-right', 15)),
+          h('a', { class: 'dt-btn', href: siteLink('/private-beta.html') }, h('span', null, 'Download Private Beta')))));
+    return h('section', { class: 'dt-hsec dt-family', 'aria-labelledby': 'h-family' },
+      h('div', { class: 'dt-hsec-h' }, h('h2', { id: 'h-family' }, 'More from Dart'), h('span', { class: 'dt-hsec-note' }, 'Made by the team behind these tools')),
+      h('div', { class: 'dt-fam-grid' }, box, browser));
   }
   function ossBand() {
     return h('section', { class: 'dt-ossband' },
