@@ -245,7 +245,7 @@ function page({ route, title, desc, h1, body, depth, jsonld, jsonld2, ogTitle })
 <link rel="icon" href="${rel}favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="${rel}apple-touch-icon.png">
 <link rel="manifest" href="${rel}manifest.webmanifest">
-<meta name="theme-color" content="#F4F2EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F6F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <script>document.documentElement.className='js';try{var s=JSON.parse(localStorage.getItem('dt:settings')||'{}').theme||'system';if(s==='dark'||(s==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <link rel="stylesheet" href="${rel}app/app.css?v=${VERSION}">
@@ -437,7 +437,7 @@ function main() {
   Cache-Control: no-cache
 `);
   write(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
-    name: 'Dart Browser Tools', short_name: 'Dart Tools', start_url: '/', scope: '/', id: '/', display: 'standalone', background_color: '#F7F7F7', theme_color: '#F7F7F7', lang: 'en',
+    name: 'Dart Browser Tools', short_name: 'Dart Tools', start_url: '/', scope: '/', id: '/', display: 'standalone', background_color: '#F6F6F3', theme_color: '#F6F6F3', lang: 'en',
     description: `${n} free tools that run entirely in your browser. No uploads, no account, works offline.`,
     icons: [{ src: '/favicon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/favicon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
     shortcuts: [{ name: 'Compress image', url: '/tools/image-compress/' }, { name: 'Merge PDFs', url: '/tools/pdf-merge/' }, { name: 'JSON formatter', url: '/tools/json-formatter/' }],
