@@ -55,6 +55,23 @@ const CREDITS = [
   ['Inter Tight, Lora, DM Mono', 'typefaces', 'SIL OFL 1.1'],
 ];
 
+// ---------------------------------------------------------------- groups inside categories (first match wins)
+const GROUPS = {
+  images: [['Batch processing', /^batch-/], ['Icons & favicons', /favicon|-ico$|^png-to-ico|app-icon/], ['Compress & convert', /compress|convert|optimizer|^(jpg|png|webp|avif|bmp|gif|heic|svg)-to-|image-to-base64/], ['Resize, crop & rotate', /resize|crop|rotate|flip|transform|dimensions|rounded-corners|image-border|image-split/], ['Remove background', /remove-white|green-screen|remove-background|signature-extractor/], ['Edit & annotate', /photo-editor|redact|watermark|add-text|meme|caption/], ['Filters & effects', /grayscale|sepia|invert|blur|hue|sharpen|emboss|edge|posterize|threshold|solarize|gamma|duotone|colorize|vignette|grain|pixelate|halftone|sketch|oil-paint|brightness|color-blindness|filters|effects|ascii/], ['Mockups & screenshots', /screenshot|mockup|window-frame/], ['Combine & animate', /combine|stitch|contact-sheet|sprite|gif-/], ['Colours', /color-extractor|palette/], ['Generators', /gradient|pattern|placeholder|pixel-art|background-generator|noise-texture/], ['PDF & images', /pdf/], ['View, compare & metadata', /compare|viewer|metadata|webcam/]],
+  pdf: [['Merge, split & organise', /merge|split|extract|delete-pages|reverse|odd-even|duplicate|rotate|interleave|organizer|reorder|studio|delete-blank/], ['Edit, sign & annotate', /editor|sign|annotate|redact|flatten|metadata-editor/], ['Stamp & number', /watermark|page-numbers|header-footer|add-date|bates/], ['Optimise & lay out', /compress|resize|margins|crop|n-up|booklet/], ['Convert', /pdf-to-|-to-pdf|latex|screenshot/], ['Protect & unlock', /protect|restrict|unlock|password|remove-metadata/], ['View & inspect', /./]],
+  data: [['Convert formats', /yaml-json|toml|xml-to-json|json-to-(xml|csv|sql)|csv-to-(json|sql)|tsv|delimiter/], ['JSON', /^json-/], ['CSV', /^csv-/], ['Statistics', /statistic|deviation|percentile/], ['Mock data', /mock/]],
+  developer: [['Encode & decode', /base64|base32|hex-(en|de)coder|binary-converter|ascii-converter|octal|unicode|code-point|rot13|morse|url-(en|de)coder|html-(entities|decode)|number-base/], ['Hashes, tokens & IDs', /hash-generator|jwt|uuid|ulid|nanoid|random-string|random-port/], ['Regex & strings', /regex|slug|email-normalizer|whitespace|ascii-art/], ['Dates & schedules', /timestamp|cron/], ['URLs', /url-|utm|query-string|safelink|github-url/], ['HTTP & APIs', /http|mime|curl|fetch-gen|axios|python-requests/], ['Browser & device', /user-agent|browser-info|keyboard/], ['Git & versions', /git|conventional|semver/], ['Format & minify', /sql-|formatter|minifier|xml-validator/], ['Networking & ops', /subnet|cidr|ip-|ipv6|mac-address|chmod|docker/], ['Playgrounds & editors', /./]],
+  text: [['Count & analyse', /counter|analyzer|reading-time|word-frequency|duplicate-word|repeated-phrase|palindrome|anagram/], ['Compare', /diff/], ['Markdown & HTML', /markdown|html-to-markdown/], ['Change case', /case$|lowercase|uppercase/], ['Fancy text', /fancy|bold-text|italic|cursive|strikethrough|upside-down|small-caps|bubble|fullwidth/], ['Extract', /^extract-/], ['Lines & lists', /lines?$|line-|join-lines|split-text|prefix-suffix|list|text-wrap|repeater|line-breaks/], ['Clean up', /trim|spaces|cleaner|strip-html|quotes|punctuation|accents|find-replace/], ['Fun & generators', /./]],
+  design: [['Colour', /color|hex-to-rgb|rgb-to-hex|contrast|palette|tints|mixer/], ['Typography', /type-scale|font|clamp|px-to-rem|gradient-text/], ['CSS generators', /gradient|shadow|border-radius|glassmorphism|neumorphism|brutalism|button|blob|noise|bezier|triangle|loader/], ['SVG', /svg/], ['Layout & sizing', /./]],
+  files: [['Inspect & verify', /inspector|type-detector|hash|checksum|compare|duplicate/], ['Archives', /zip|tar|gzip/], ['Encrypt', /crypt/], ['Encode & convert', /base64|encoding/], ['Organise', /./]],
+  utilities: [['Unit converters', /^(length|weight|temperature|speed|area|volume|bytes|time|pressure|energy|power|angle|frequency|fuel-economy|data-rate|force|cooking|density|torque|unit)-converter$/], ['Timers', /stopwatch|timer/], ['Money & finance', /loan|emi|mortgage|interest|sip|cagr|inflation|savings|rule-of-72|roi|discount|tip-|split-bill|vat|unit-price|salary|freelance/], ['Health & everyday', /bmi|calorie|pace|fuel-cost|electricity|resolution|gpa/], ['Date & time', /iso-8601|relative-time|date|days|week|age|time-calc|duration|eta|day-of-week|timezone|world-clock/], ['QR codes & barcodes', /qr|barcode/], ['Random & games', /random|dice|coin|team|lottery/], ['Maths', /./]],
+  business: [['Invoices & documents', /invoice|receipt|quote|bill|proforma|credit-note|purchase-order|packing-slip|expense-report|signature/], ['Marketing metrics', /roas|conversion|ctr|cpm|cpc|cac|churn/], ['Pricing & finance', /./]],
+  security: [['Passwords & secrets', /password|passphrase|pin-|random-hex|random-base64|secret|bip39/], ['Hashing & encryption', /hmac|crypt|bcrypt|htpasswd|hash|sri/], ['Keys, tokens & certificates', /totp|ssh|rsa|key-pair|jwt|certificate|basic-auth/], ['Web security', /csp|security-headers/], ['Privacy & checks', /./]],
+  social: [['Post images', /image|thumbnail|banner|cover|pin|profile|grid/], ['Text & captions', /counter|line-break|caption|hashtag|thread/], ['Links', /./]],
+  media: [['Edit audio', /audio-(volume|fade|speed|pitch|channels|equalizer|effects|trimmer|joiner)|normalize|reverse-audio|remove-silence|ringtone/], ['Analyse', /inspector|waveform|spectrogram|bpm/], ['Convert & extract', /audio-converter|extract-audio|video-converter|video-to-gif|video-frames|video-screenshot|video-thumbnails/], ['Edit video', /video-|mute-video|subtitles/], ['Record', /recorder/], ['Test your devices', /test|sound-meter|tuner/], ['Generate sound & speech', /./]],
+};
+function groupOf(t) { const g = GROUPS[t.c]; if (!g) return ''; for (const [name, re] of g) if (re.test(t.s)) return name; return 'More tools'; }
+
 // ---------------------------------------------------------------- load modules
 function stubProxy() {
   const f = function () { return p; };
@@ -164,8 +181,12 @@ function lucide() {
   return LUC;
 }
 function aliasOf(name) { return lucide().aliases[name]; }
-function hasIcon(name) { return !!lucide().icons[name]; }
-function readIcon(name) { const L = lucide(); return L.icons[name] || L.icons[L.aliases[name]] || null; }
+function hasIcon(name) { return !!(CUSTOM_ICONS[name] || lucide().icons[name]); }
+const CUSTOM_ICONS = {
+  // GitHub mark from Octicons (MIT), scaled into Lucide's 24px grid
+  github: '<g transform="translate(2.4 2.4) scale(1.2)"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></g>',
+};
+function readIcon(name) { const L = lucide(); return CUSTOM_ICONS[name] || L.icons[name] || L.icons[L.aliases[name]] || null; }
 if (process.argv.includes('--bundle-icons')) {
   fs.writeFileSync(path.join(VENDOR, 'lucide-icons.json'), JSON.stringify(lucide()));
   console.log('Wrote', path.join(VENDOR, 'lucide-icons.json'), Object.keys(LUC.icons).length, 'icons');
@@ -186,7 +207,7 @@ function cpdir(src, dst, filter = () => true) {
 function write(p, s) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); }
 
 // ---------------------------------------------------------------- page template
-function page({ route, title, desc, h1, body, depth, jsonld, ogTitle }) {
+function page({ route, title, desc, h1, body, depth, jsonld, jsonld2, ogTitle }) {
   const rel = depth ? '../'.repeat(depth) : '';
   const url = ORIGIN + route;
   return `<!DOCTYPE html>
@@ -211,7 +232,7 @@ function page({ route, title, desc, h1, body, depth, jsonld, ogTitle }) {
 <link rel="icon" href="${rel}favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="${rel}apple-touch-icon.png">
 <link rel="manifest" href="${rel}manifest.webmanifest">
-<meta name="theme-color" content="#F7F7F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F4F2EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
 <script>document.documentElement.className='js';try{var s=JSON.parse(localStorage.getItem('dt:settings')||'{}').theme||'system';if(s==='dark'||(s==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <link rel="stylesheet" href="${rel}app/app.css?v=${VERSION}">
@@ -220,6 +241,7 @@ function page({ route, title, desc, h1, body, depth, jsonld, ogTitle }) {
 <script defer src="${rel}app/icons.js?v=${VERSION}"></script>
 <script defer src="${rel}app/core.js?v=${VERSION}"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
+${jsonld2 ? `<script type="application/ld+json">${JSON.stringify(jsonld2)}</script>` : ''}
 </head>
 <body>
 <div id="dt-root">
@@ -235,11 +257,16 @@ ${body}
 `;
 }
 
+// ---------------------------------------------------------------- info pages (shared with the app)
+const REPO = 'https://github.com/dartbrowser/dart-browser-tools';
+const PG = (() => { const ctx = { window: {} }; ctx.window.DT = {}; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(B, 'app/pages.js'), 'utf8'), ctx); return { DT: ctx.window.DT }; })();
+
 // ---------------------------------------------------------------- build
 function main() {
   const tools = loadTools();
   const counts = {};
-  tools.forEach((t) => { counts[t.c] = (counts[t.c] || 0) + 1; t.i = iconFor(t); });
+  tools.forEach((t) => { counts[t.c] = (counts[t.c] || 0) + 1; t.i = iconFor(t); t.g = groupOf(t); });
+  const catGroups = Object.fromEntries(CATS.map((c) => [c.id, [...new Set(tools.filter((t) => t.c === c.id).map((t) => t.g))].filter(Boolean).sort((a, b) => GROUPS[c.id].findIndex((x) => x[0] === a) - GROUPS[c.id].findIndex((x) => x[0] === b))]));
   // icons
   const iconNames = new Set(['house', 'history', 'star', 'layout-grid', 'search', 'menu', 'panel-left-close', 'panel-left-open', 'moon', 'settings', 'send', 'arrow-up-right', 'copy', 'download', 'clipboard-paste', 'folder-open', 'x', 'circle-alert', 'info', 'upload', 'image', 'file', 'file-text', 'music', 'video', 'archive', 'plus', 'rotate-ccw', 'arrow-up', 'arrow-down', 'play', 'refresh-cw', 'sparkles', 'shield-check', 'cloud-off', 'wifi-off', 'user-x', 'zap', 'cpu', 'shuffle', 'compass', 'chevron-right', 'trash-2', 'monitor-down', 'circle-dot', 'pause', 'square', 'circle', 'check', 'minus', 'chevron-left', 'chevron-down', 'eye', 'eye-off', 'mic', 'camera', 'monitor', 'type', 'move', 'undo-2', 'redo-2', 'pencil', 'eraser', 'square-dashed', 'zoom-in', 'zoom-out', 'maximize', 'scissors', 'rotate-cw', 'flip-horizontal-2', 'flip-vertical-2', 'grip-vertical', 'lock', 'lock-open', 'printer', 'external-link', 'volume-2', 'skip-back', 'skip-forward', 'repeat', 'list', 'calendar', 'clock', 'globe', 'link', 'image-plus', 'text-cursor-input', 'highlighter', 'pen-line', 'hand', 'mouse-pointer-2', 'save', 'files', 'layers', 'gauge']);
   tools.forEach((t) => iconNames.add(t.i));
@@ -272,8 +299,8 @@ function main() {
   // fix tools links in marketing pages
   for (const f of fs.readdirSync(OUT).filter((f) => f.endsWith('.html'))) {
     let s = fs.readFileSync(path.join(OUT, f), 'utf8');
-    s = s.replace(/<a href="https:\/\/github\.com\/dartbrowser\/dart-browser-tools"[^>]*>Tools source \(GPL-3\.0\)<\/a>/g, '<a href="/about-tools/">Tools credits &amp; licences</a>');
     s = s.replace(/free developer tools that run in your browser/g, `${Math.floor(tools.length / 10) * 10}+ free tools that run in your browser`);
+    s = s.replace(/__TOOLS_N__/g, String(tools.length));
     fs.writeFileSync(path.join(OUT, f), s);
   }
   // app
@@ -291,8 +318,8 @@ function main() {
 
   const catalog = {
     v: VERSION,
-    cats: CATS,
-    tools: tools.map(({ s, n, d, c, m, k, i, f, alias }) => { const o = { s, n, d, c, m, i }; const kk = [k].concat((alias || []).map((a) => a.replace(/-/g, ' '))).filter(Boolean).join(' '); if (kk) o.k = kk; if (f) o.f = 1; return o; }),
+    cats: CATS.map((c) => Object.assign({}, c, { groups: catGroups[c.id] || [] })),
+    tools: tools.map(({ s, n, d, c, m, k, i, f, alias, g, type }) => { const o = { s, n, d, c, m, i }; if (g) o.g = (catGroups[c] || []).indexOf(g); if (/files|image/.test(type)) o.y = 1; else if (type === 'custom') o.y = 2; const kk = [k].concat((alias || []).map((a) => a.replace(/-/g, ' '))).filter(Boolean).join(' '); if (kk) o.k = kk; if (f) o.f = 1; return o; }),
     ext: HAS_SITE ? 0 : 1,
     al: Object.fromEntries(tools.flatMap((t) => (t.alias || []).filter((a) => !tools.some((x) => x.s === a)).map((a) => [a, t.s]))),
     credits: CREDITS,
@@ -332,11 +359,18 @@ function main() {
     write(path.join(OUT, 'tools', t.s, 'index.html'), page({
       route: `/tools/${t.s}/`, depth: 2, title: `${t.n} — free, private, in your browser · Dart Browser Tools`, ogTitle: `${t.n} · Dart Browser Tools`,
       desc: `${t.d}. Free, runs entirely in your browser: nothing is uploaded and it works offline.`.replace(/\.\./g, '.'), h1: t.n,
-      body: `<p>${esc(t.d)}</p><p>Category: <a href="../../${c.path}/">${esc(c.name)}</a></p><h2>Related tools</h2><ul>${rel.map((r) => `<li><a href="../${r.s}/">${esc(r.n)}</a></li>`).join('')}</ul>`,
+      body: `<p>${esc(t.d)}</p><p>Category: <a href="../../${c.path}/">${esc(c.name)}</a>${t.g ? ' · ' + esc(t.g) : ''}</p><h2>How to use ${esc(t.n)}</h2><ol>${PG.DT.howTo(t.type).map((x) => `<li><b>${esc(x[0])}.</b> ${esc(x[1])}</li>`).join('')}</ol><h2>Frequently asked questions</h2>${PG.DT.faqHtml(PG.DT.toolFaq(t, c.name, t.type).map((q) => [q[0], PG.DT.fillPage(q[1], { repo: REPO })]))}<h2>Related tools</h2><ul>${rel.map((r) => `<li><a href="../${r.s}/">${esc(r.n)}</a></li>`).join('')}</ul>`,
+      jsonld2: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: PG.DT.toolFaq(t, c.name, t.type).map((q) => ({ '@type': 'Question', name: q[0].replace(/&amp;/g, '&').replace(/&lt;/g, '<'), acceptedAnswer: { '@type': 'Answer', text: PG.DT.fillPage(q[1], { repo: REPO }).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<') } })) },
       jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.n, url: `${ORIGIN}/tools/${t.s}/`, description: t.d, applicationCategory: c.name + 'Application', operatingSystem: 'Any (runs in the browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isAccessibleForFree: true, publisher: { '@type': 'Organization', name: 'Dart Browser', url: ORIGIN + '/browser.html' } },
     }));
   }
-  for (const [p, h, d] of [['recent', 'Recent tools', 'Tools you used recently.'], ['favorites', 'Favorite tools', 'Your starred tools.'], ['settings', 'Settings', 'Theme, offline mode and privacy settings.'], ['about-tools', 'About Dart Browser Tools', 'How the tools work, and open-source credits.']]) {
+  for (const key of PG.DT.PAGE_ORDER) {
+    const pg = PG.DT.PAGES[key], ctx = { n, ncats: CATS.length, repo: REPO, launch: 'Q1 2027', credits: CREDITS };
+    const content = pg.faq ? PG.DT.faqHtml(pg.faq.map((q) => [q[0], PG.DT.fillPage(q[1], ctx)])) : PG.DT.fillPage(pg.html, ctx);
+    write(path.join(OUT, key, 'index.html'), page({ route: `/${key}/`, depth: 1, title: `${pg.title}`, desc: pg.desc, h1: pg.h1 || pg.title, body: `<p>${esc(PG.DT.fillPage(pg.lede, ctx))}</p>${content}`,
+      jsonld: pg.faq ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: pg.faq.map((q) => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: PG.DT.fillPage(q[1], ctx).replace(/<[^>]+>/g, '') } })) } : null }));
+  }
+  for (const [p, h, d] of [['recent', 'Recent tools', 'Tools you used recently.'], ['favorites', 'Favorite tools', 'Your starred tools.'], ['settings', 'Settings', 'Theme, offline mode and privacy settings.']]) {
     write(path.join(OUT, p, 'index.html'), page({ route: `/${p}/`, depth: 1, title: `${h} · Dart Browser Tools`, desc: d, h1: h, body: `<p>${esc(d)}</p>` }));
   }
 
@@ -353,6 +387,7 @@ function main() {
     redirects.push(`/${o}  /tools/${target}/  301`);
   }
   if (badOld.length) console.warn('Old slugs with no target:', badOld.join(', '));
+  redirects.push('', '# Tools info pages', '/tools-about  /about-tools/  301', '/tools-about/  /about-tools/  301', '/tools-credits  /tools-open-source/  301', '/tools-credits/  /tools-open-source/  301');
   redirects.push('', '# Alternative tool names');
   const aliasSeen = new Set();
   for (const t of tools) for (const a of t.alias || []) { if (slugs.has(a) || aliasSeen.has(a)) continue; aliasSeen.add(a); redirects.push(`/tools/${a}  /tools/${t.s}/  301`, `/tools/${a}/  /tools/${t.s}/  301`); }
@@ -398,12 +433,12 @@ function main() {
   // sitemap: keep marketing pages from the old sitemap, add the tool pages
   const oldSitemap = HAS_SITE ? fs.readFileSync(path.join(SRC_SITE, 'sitemap.xml'), 'utf8') : '';
   const keep = [...oldSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => /\.html$/.test(u));
-  const urls = ['/', '/tools/', ...CATS.map((c) => `/${c.path}/`), ...tools.map((t) => `/tools/${t.s}/`), '/about-tools/'];
+  const urls = ['/', '/tools/', ...CATS.map((c) => `/${c.path}/`), ...tools.map((t) => `/tools/${t.s}/`), ...PG.DT.PAGE_ORDER.map((k) => `/${k}/`)];
   write(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u, i) => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${TODAY}</lastmod>${i === 0 ? '<priority>1.0</priority>' : ''}</url>`).join('\n')}\n${keep.map((u) => `  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
   // service worker
   const shell = ['index.html', 'app/app.css', 'app/core.js', 'app/catalog.js', 'app/icons.js', 'app/fonts/InterTight-var.woff', 'app/fonts/Lora-var.woff', 'app/fonts/Lora-Italic-var.woff', 'app/fonts/DMMono-Regular.woff', 'app/fonts/DMMono-Medium.woff', 'favicon.svg', 'manifest.webmanifest'];
-  const appRoutes = ['tools', 'recent', 'favorites', 'settings', 'about-tools', ...CATS.map((c) => c.path)];
+  const appRoutes = ['tools', 'recent', 'favorites', 'settings', ...PG.DT.PAGE_ORDER, ...CATS.map((c) => c.path)];
   write(path.join(OUT, 'sw.js'), fs.readFileSync(path.join(B, 'sw.template.js'), 'utf8').replace('__VERSION__', VERSION).replace('__SHELL__', JSON.stringify(shell)).replace('__ROUTES__', JSON.stringify(appRoutes)));
 
   // README

@@ -28,6 +28,8 @@ Live at **[dartbrowser.com](https://dartbrowser.com/)** · made by the team buil
 - Each `app/tools/<area>.js` file declares a group of tools and is loaded only when one of its tools is opened.
 - Heavy lifting uses browser features — Canvas, Web Crypto, Web Audio, MediaRecorder, File System Access — and a few bundled open-source libraries (see [Third-party software](#third-party-software)).
 - A service worker caches the app for offline use. Opening `dist/index.html` straight from disk also works (hash URLs).
+- Categories are split into sub-groups (for example PDF → “Merge, split & organise”, “Convert”, “Protect & unlock”). The rules live in `GROUPS` in `build.mjs`.
+- Every tool page gets a “how to use” section and an FAQ; the site also has About, FAQ, Open source, Security, Privacy, Terms and Contact pages (`app/pages.js`).
 
 ## Build and run
 
@@ -84,6 +86,7 @@ Set `CHROME=/path/to/chrome` to use an installed Chrome (needed for H.264 video)
 | --- | --- |
 | `app/core.js`, `app/app.css` | App shell, router, search and the shared tool engine; styles |
 | `app/tools/*.js` | Tool implementations, one file per area |
+| `app/pages.js` | About, FAQ, open source, security, privacy, terms and contact pages, plus the per-tool “how to use” and FAQ text (shared by the app and the pre-rendered pages) |
 | `build.mjs` | Static build: catalog, icons, pages, redirects, sitemap, service worker |
 | `sw.template.js`, `README.template.md` | Templates for the generated service worker and deploy README |
 | `public/` | Favicons, social image and robots.txt for standalone builds |
