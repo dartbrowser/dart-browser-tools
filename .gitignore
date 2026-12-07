@@ -1,0 +1,6 @@
+dist/
+tools.json
+node_modules/
+__pycache__/
+tests/fixtures/
+.DS_Store
