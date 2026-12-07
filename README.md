@@ -24,7 +24,7 @@ Live at **[dartbrowser.com](https://dartbrowser.com/)** · made by the team buil
 ## How it works
 
 - A static site: plain HTML, CSS and JavaScript. No framework, no server code, no runtime dependencies from a CDN.
-- `app/core.js` is the app shell (sidebar, `Ctrl K` search, “Drop anything”, recent and favourite tools, dark mode, offline mode) plus a small engine that renders most tools from a declaration (text, form, units, image, files, generator and reference tools).
+- `app/core.js` is the app shell (sidebar, `Ctrl K` search, “Drop anything”, recent and favourite tools, dark mode, offline mode, and the same header menus and footer as the rest of dartbrowser.com) plus a small engine that renders most tools from a declaration (text, form, units, image, files, generator and reference tools).
 - Each `app/tools/<area>.js` file declares a group of tools and is loaded only when one of its tools is opened.
 - Heavy lifting uses browser features — Canvas, Web Crypto, Web Audio, MediaRecorder, File System Access — and a few bundled open-source libraries (see [Third-party software](#third-party-software)).
 - A service worker caches the app for offline use. Opening `dist/index.html` straight from disk also works (hash URLs).

@@ -206,6 +206,19 @@ function cpdir(src, dst, filter = () => true) {
 }
 function write(p, s) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); }
 
+// ---------------------------------------------------------------- the site header + footer, as plain links (no-JS and crawlers)
+const siteHref = (rel, p) => HAS_SITE ? rel + p : 'https://dartbrowser.com/' + p;
+function staticNav(rel) {
+  const L = [['Tools', rel + 'index.html'], ['Dart Browser', siteHref(rel, 'browser.html')], ['Product', siteHref(rel, 'product.html')], ['Features', siteHref(rel, 'features.html')], ['Research', siteHref(rel, 'research.html')], ['Pricing', siteHref(rel, 'pricing.html')], ['Blog', siteHref(rel, 'blog.html')], ['About', siteHref(rel, 'about.html')], ['Security', siteHref(rel, 'security.html')], ['Contact', siteHref(rel, 'contact.html')], ['Download Private Beta', siteHref(rel, 'private-beta.html')]];
+  return `<nav class="dt-pre-nav" aria-label="Dart Browser website">${L.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join(' · ')}</nav>`;
+}
+function staticFoot(rel) {
+  const T = [['About the tools', rel + 'about-tools/'], ['FAQ', rel + 'tools-faq/'], ['Open source', rel + 'tools-open-source/'], ['Tools privacy', rel + 'tools-privacy/'], ['Tools terms', rel + 'tools-terms/'], ['Contact', rel + 'tools-contact/'], ['Source code (GPL-3.0)', REPO]];
+  const S = [['Privacy', siteHref(rel, 'privacy.html')], ['Terms', siteHref(rel, 'terms.html')], ['Security & data', siteHref(rel, 'security.html')], ['Careers', siteHref(rel, 'careers.html')], ['Publications', siteHref(rel, 'publications.html')]];
+  const a = (l) => l.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join(' · ');
+  return `<footer class="dt-pre-foot"><p>${a(T)}</p><p>${a(S)}</p><p>© 2025–2026 Dart Browser · LG-41, A 2/3, Lusa Tower, Azadpur, Delhi 110033, India</p></footer>`;
+}
+
 // ---------------------------------------------------------------- page template
 function page({ route, title, desc, h1, body, depth, jsonld, jsonld2, ogTitle }) {
   const rel = depth ? '../'.repeat(depth) : '';
@@ -246,10 +259,11 @@ ${jsonld2 ? `<script type="application/ld+json">${JSON.stringify(jsonld2)}</scri
 <body>
 <div id="dt-root">
 <div class="dt-prerender">
-<p><a href="${rel}index.html">Dart Browser Tools</a></p>
+${staticNav(rel)}
 <h1>${esc(h1)}</h1>
 ${body}
 <noscript><p>Dart Browser Tools run in your browser with JavaScript. Please enable JavaScript to use this tool. Nothing you open or paste is uploaded.</p></noscript>
+${staticFoot(rel)}
 </div>
 </div>
 </body>
