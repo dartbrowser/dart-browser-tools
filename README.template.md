@@ -3,6 +3,11 @@
 Static site. Drop this folder (or the zip) on Netlify — no build step, no server
 code, no environment variables.
 
+## What changed in v31.5
+
+The DartBox card on the tools home promises a desktop only when an agent needs one: DartBox's
+Ubuntu template has none by default, and a desktop version for agents that use the screen.
+
 ## What changed in v31.4
 
 DartBox's second command: `curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash` makes

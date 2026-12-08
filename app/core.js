@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var DT = (window.DT = window.DT || {});
-  DT.version = '31.4';
+  DT.version = '31.5';
   DT.USERS = '100k+';          /* shown above the home heading — keep in line with your analytics */
   DT.LAUNCH = 'Q1 2027';       /* full Dart Browser launch */
   DT.REPO = 'https://github.com/dartbrowser/dart-browser-tools';
@@ -1378,7 +1378,7 @@
         h('span', { class: 'dt-fam-tag' }, h('i', { class: 'dt-dot' }), 'New · Open source'),
         h('h3', { id: 'h-dartbox' }, h('a', { href: SITE_HOME }, 'DartBox')),
         h('p', { class: 'dt-fam-lede' }, 'Disposable computers for your AI agents, on the Mac you already have.'),
-        h('p', null, 'Every agent gets its own virtual machine, with root, a terminal and a desktop, and none of your files, clipboard or devices. When the work is done, the whole machine is thrown away.'),
+        h('p', null, 'Every agent gets its own virtual machine, with root and a terminal, a desktop when it needs one, and none of your files, clipboard or devices. When the work is done, the whole machine is thrown away.'),
         h('div', { class: 'dt-fam-a' },
           h('a', { class: 'dt-btn primary', href: SITE_HOME }, h('span', null, 'Meet DartBox'), DT.icon('arrow-right', 15)),
           h('a', { class: 'dt-btn', href: SITE_HOME + '#install' }, h('span', null, 'Install in one command')))));
