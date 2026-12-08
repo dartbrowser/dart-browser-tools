@@ -1,7 +1,16 @@
-# Dart Browser — Website v31 · Dart Browser Tools (__N__ tools)
+# Dart Browser — Website v31 · DartBox, Dart Browser Tools (__N__ tools) and Dart Browser
 
 Static site. Drop this folder (or the zip) on Netlify — no build step, no server
 code, no environment variables.
+
+## What changed in v31.3
+
+**DartBox is the home page.** `/` is the DartBox page (it was `dartbox.html`, which now
+redirects to `/`, as do `/dartbox` and `/dartbox/`). The tools moved to `/tools/`, and the
+list of every tool to `/tools/all/` (`/all` redirects there); tool, category and info pages
+keep their addresses. Menus and footers lead with DartBox, then the tools, then Dart
+Browser, and the home page ends with Dart Browser Tools and Dart Browser. The service
+worker no longer handles `/`, so the home page is never served from the tools' offline copy.
 
 ## What changed in v31.2
 
@@ -41,8 +50,9 @@ __CATS__
 
 | Path | What it is |
 | --- | --- |
-| `/` (`index.html`) | Tools home (hero, Drop anything, popular, categories) |
-| `/tools/` | All tools |
+| `/` (`index.html`) | DartBox, the home page |
+| `/tools/` (`tools/index.html`) | Tools home (hero, Drop anything, popular, categories) |
+| `/tools/all/` | All tools |
 | `/tools/<slug>/` | One tool. Each page is pre-rendered with its own title, description, canonical URL and JSON-LD |
 | `/<category>-tools/` | Category pages, e.g. `/pdf-tools/` |
 | `/recent/`, `/favorites/`, `/settings/`, `/about-tools/` | App pages |
@@ -51,12 +61,12 @@ __CATS__
 | `app/catalog.js`, `app/icons.js` | Generated tool index and the Lucide icon subset |
 | `app/vendor/` | Bundled libraries + licence texts (pdf-lib, PDF.js, JSZip, qrcode-generator, jsQR, JsBarcode, js-yaml, Papa Parse, bcrypt.js, marked, gifenc, docx, Prettier, lamejs) |
 | `app/fonts/` | Inter Tight, Lora, DM Mono (SIL OFL), self-hosted |
-| `sw.js` | Service worker: caches the app for offline use; ignores the marketing pages |
-| `dartbox.html`, `dartbox-build.html` | DartBox: the product page and the build-from-source guide |
+| `sw.js` | Service worker: caches the app for offline use; ignores the marketing pages, home page included |
+| `dartbox-build.html`, `dartbox-privacy.html`, `dartbox-terms.html` | DartBox: the build-from-source guide, privacy notice and terms |
 | `browser.html` and the other `*.html` | The Dart Browser marketing site, unchanged except the footer link to the tools credits |
 
-The app also works when `index.html` is opened straight from disk (`file://`):
-it switches to hash URLs (`index.html#/tools/json-formatter/`).
+Built on their own (without `SITE_SRC`), the tools also work when `index.html` is opened
+straight from disk (`file://`): they switch to hash URLs (`index.html#/tools/json-formatter/`).
 
 ## Source and licence
 

@@ -3,7 +3,7 @@
 **670+ free tools for images, PDFs, data, code, files and media — and every one of them runs in your browser.**
 Files you drop and text you paste are processed on your device and never uploaded. No account, no tracking, and it keeps working offline.
 
-Live at **[dartbrowser.com](https://dartbrowser.com/)** · made by the team behind [DartBox](https://dartbrowser.com/dartbox.html), disposable computers for AI agents, and [Dart Browser](https://dartbrowser.com/browser.html) (full release Q1 2027).
+Live at **[dartbrowser.com/tools](https://dartbrowser.com/tools/)** · made by the team behind [DartBox](https://dartbrowser.com/), disposable computers for AI agents, and [Dart Browser](https://dartbrowser.com/browser.html) (full release Q1 2027).
 
 | Category | Tools | Examples |
 | --- | ---: | --- |
@@ -47,7 +47,7 @@ Build options (environment variables):
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `OUT` | `dist` | Output folder |
-| `SITE_SRC` | — | Folder with the Dart Browser marketing site to merge in. Without it, links to the marketing pages point to dartbrowser.com |
+| `SITE_SRC` | — | Folder with the Dart Browser marketing site to merge in. Its `index.html` becomes the home page (DartBox), and the tools move to `/tools/` (all tools at `/tools/all/`). Without it, the tools keep `/` and links to the marketing pages point to dartbrowser.com |
 | `VENDOR` | `vendor` | Bundled libraries, fonts and `lucide-icons.json` (the Lucide icon set) |
 | `LUCIDE` | — | Optional path to a Lucide `icons/` folder; `node build.mjs --bundle-icons` regenerates `vendor/lucide-icons.json` from it |
 

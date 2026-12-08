@@ -16,7 +16,12 @@ const OUT = path.resolve(process.env.OUT || path.join(B, 'dist'));
 const VENDOR = path.resolve(process.env.VENDOR || path.join(B, 'vendor'));
 const LUCIDE = path.resolve(process.env.LUCIDE || path.join(VENDOR, 'lucide'));
 const ORIGIN = 'https://dartbrowser.com';
-const VERSION = '31.2';
+const VERSION = '31.3';
+// The tools' home page and the list of every tool. Merged into dartbrowser.com, whose home page
+// is DartBox, the tools live under /tools/; on their own they keep the whole site.
+const TOOLS_HOME = HAS_SITE ? '/tools/' : '/';
+const ALL_TOOLS = HAS_SITE ? '/tools/all/' : '/tools/';
+const SHELL_PAGE = TOOLS_HOME.slice(1) + 'index.html';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 export const CATS = [
@@ -209,7 +214,8 @@ function write(p, s) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.wr
 // ---------------------------------------------------------------- the site header + footer, as plain links (no-JS and crawlers)
 const siteHref = (rel, p) => HAS_SITE ? rel + p : 'https://dartbrowser.com/' + p;
 function staticNav(rel) {
-  const L = [['Tools', rel + 'index.html'], ['DartBox', siteHref(rel, 'dartbox.html')], ['Dart Browser', siteHref(rel, 'browser.html')], ['Product', siteHref(rel, 'product.html')], ['Features', siteHref(rel, 'features.html')], ['Research', siteHref(rel, 'research.html')], ['Pricing', siteHref(rel, 'pricing.html')], ['Blog', siteHref(rel, 'blog.html')], ['About', siteHref(rel, 'about.html')], ['Security', siteHref(rel, 'security.html')], ['Contact', siteHref(rel, 'contact.html')], ['Download Private Beta', siteHref(rel, 'private-beta.html')]];
+  // DartBox leads, then the tools, then the browser
+  const L = [['DartBox', HAS_SITE ? rel || './' : 'https://dartbrowser.com/'], ['Tools', rel + (HAS_SITE ? 'tools/' : 'index.html')], ['Dart Browser', siteHref(rel, 'browser.html')], ['Product', siteHref(rel, 'product.html')], ['Features', siteHref(rel, 'features.html')], ['Research', siteHref(rel, 'research.html')], ['Pricing', siteHref(rel, 'pricing.html')], ['Blog', siteHref(rel, 'blog.html')], ['About', siteHref(rel, 'about.html')], ['Security', siteHref(rel, 'security.html')], ['Contact', siteHref(rel, 'contact.html')], ['Download Private Beta', siteHref(rel, 'private-beta.html')]];
   return `<nav class="dt-pre-nav" aria-label="Dart Browser website">${L.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join(' · ')}</nav>`;
 }
 function staticFoot(rel) {
@@ -301,8 +307,9 @@ function main() {
   // output
   rmrf(OUT);
   fs.mkdirSync(OUT, { recursive: true });
-  // marketing site (everything except the old tools app)
-  const SKIP = new Set(['humans.txt', 'index.html', 'tools-assets', 'sw.js', 'manifest.webmanifest', '_redirects', '_headers', 'sitemap.xml', 'README.md', 'site.webmanifest']);
+  // marketing site (everything except the old tools app); its index.html is the site's home page, DartBox
+  const SKIP = new Set(['humans.txt', 'tools-assets', 'sw.js', 'manifest.webmanifest', '_redirects', '_headers', 'sitemap.xml', 'README.md', 'site.webmanifest']);
+  if (HAS_SITE && !fs.existsSync(path.join(SRC_SITE, 'index.html'))) throw new Error('SITE_SRC has no index.html for the home page');
   if (HAS_SITE) cpdir(SRC_SITE, OUT, (s, e) => {
     const rel = path.relative(SRC_SITE, s);
     if (SKIP.has(rel)) return false;
@@ -337,7 +344,9 @@ function main() {
     ext: HAS_SITE ? 0 : 1,
     al: Object.fromEntries(tools.flatMap((t) => (t.alias || []).filter((a) => !tools.some((x) => x.s === a)).map((a) => [a, t.s]))),
     credits: CREDITS,
-    assets: assets.filter((a) => !/catalog\.js|core\.js|app\.css|icons\.js/.test(a)).concat(['index.html']),
+    home: TOOLS_HOME,
+    all: ALL_TOOLS,
+    assets: assets.filter((a) => !/catalog\.js|core\.js|app\.css|icons\.js/.test(a)).concat([SHELL_PAGE]),
   };
   {
     const F = [['Inter Tight', 'InterTight-var.woff', { weight: '100 900' }], ['Lora', 'Lora-var.woff', { weight: '400 700' }], ['Lora', 'Lora-Italic-var.woff', { weight: '400 700', style: 'italic' }], ['DM Mono', 'DMMono-Regular.woff', { weight: '400' }], ['DM Mono', 'DMMono-Medium.woff', { weight: '500' }]];
@@ -350,15 +359,17 @@ function main() {
   // pages
   const catOf = (id) => CATS.find((c) => c.id === id);
   const n = tools.length;
+  // links from a page at `route` to the site root, for the static fallback (no JavaScript, crawlers)
+  const up = (route) => '../'.repeat(route.split('/').length - 2);
   const home = page({
-    route: '/', depth: 0, title: `Dart Browser Tools: ${n} free online tools that run in your browser`,
+    route: TOOLS_HOME, depth: TOOLS_HOME.split('/').length - 2, title: `Dart Browser Tools: ${n} free online tools that run in your browser`,
     desc: `${n} free tools to edit images, merge and compress PDFs, clean data, format code and convert files. Everything runs on your device: nothing is uploaded, no sign-up, works offline.`,
     h1: 'Every tool you need. Right in your browser.',
-    body: CATS.map((c) => `<h2><a href="${c.path}/">${esc(c.name)} tools</a></h2><ul>${tools.filter((t) => t.c === c.id).map((t) => `<li><a href="tools/${t.s}/">${esc(t.n)}</a> — ${esc(t.d)}</li>`).join('')}</ul>`).join('\n'),
-    jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Dart Browser Tools', url: ORIGIN + '/', potentialAction: { '@type': 'SearchAction', target: ORIGIN + '/tools/?q={q}', 'query-input': 'required name=q' } },
+    body: CATS.map((c) => `<h2><a href="${up(TOOLS_HOME)}${c.path}/">${esc(c.name)} tools</a></h2><ul>${tools.filter((t) => t.c === c.id).map((t) => `<li><a href="${up(TOOLS_HOME)}tools/${t.s}/">${esc(t.n)}</a> — ${esc(t.d)}</li>`).join('')}</ul>`).join('\n'),
+    jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Dart Browser Tools', url: ORIGIN + TOOLS_HOME, potentialAction: { '@type': 'SearchAction', target: ORIGIN + ALL_TOOLS + '?q={q}', 'query-input': 'required name=q' } },
   });
-  write(path.join(OUT, 'index.html'), home);
-  write(path.join(OUT, 'tools/index.html'), page({ route: '/tools/', depth: 1, title: `All ${n} tools · Dart Browser Tools`, desc: `Browse all ${n} free tools that run in your browser.`, h1: 'All tools', body: `<ul>${tools.map((t) => `<li><a href="${t.s}/">${esc(t.n)}</a></li>`).join('')}</ul>` }));
+  write(path.join(OUT, SHELL_PAGE), home);
+  write(path.join(OUT, ALL_TOOLS.slice(1), 'index.html'), page({ route: ALL_TOOLS, depth: ALL_TOOLS.split('/').length - 2, title: `All ${n} tools · Dart Browser Tools`, desc: `Browse all ${n} free tools that run in your browser.`, h1: 'All tools', body: `<ul>${tools.map((t) => `<li><a href="${up(ALL_TOOLS)}tools/${t.s}/">${esc(t.n)}</a></li>`).join('')}</ul>` }));
   for (const c of CATS) {
     const list = tools.filter((t) => t.c === c.id);
     write(path.join(OUT, c.path, 'index.html'), page({
@@ -408,10 +419,11 @@ function main() {
   // short URLs: /tools/<slug> without slash handled by Netlify; jellykit-style category shortcuts
   redirects.push('', '# Short category URLs');
   for (const c of CATS) if (!['security'].includes(c.id) && c.id !== c.path) redirects.push(`/${c.id}  /${c.path}/  301`);
-  redirects.push('/home  /  301', '/all  /tools/  301', '/tool/*  /tools/:splat  301');
+  redirects.push('/home  /  301', `/all  ${ALL_TOOLS}  301`, '/tool/*  /tools/:splat  301');
   // the one-command installer is served from the DartBox repository, so it is always the current one:
   //   curl -fsSL https://dartbrowser.com/dartbox/install.sh | bash
-  if (HAS_SITE) redirects.push('', '# DartBox installer and short links', '/dartbox/install.sh  https://raw.githubusercontent.com/dartbrowser/dartbox/main/scripts/install.sh  200', '/dartbox  /dartbox.html  301', '/dartbox/  /dartbox.html  301', '/dartbox/build  /dartbox-build.html  301', '/dartbox/build/  /dartbox-build.html  301');
+  // DartBox is the home page, so its old address and short links go there
+  if (HAS_SITE) redirects.push('', '# DartBox installer and short links', '/dartbox/install.sh  https://raw.githubusercontent.com/dartbrowser/dartbox/main/scripts/install.sh  200', '/dartbox.html  /  301', '/dartbox  /  301', '/dartbox/  /  301', '/dartbox/build  /dartbox-build.html  301', '/dartbox/build/  /dartbox-build.html  301');
   write(path.join(OUT, '_redirects'), redirects.join('\n') + '\n');
 
   write(path.join(OUT, '_headers'), `/*
@@ -440,7 +452,7 @@ function main() {
   Cache-Control: no-cache
 `);
   write(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
-    name: 'Dart Browser Tools', short_name: 'Dart Tools', start_url: '/', scope: '/', id: '/', display: 'standalone', background_color: '#F6F6F3', theme_color: '#F6F6F3', lang: 'en',
+    name: 'Dart Browser Tools', short_name: 'Dart Tools', start_url: TOOLS_HOME, scope: '/', id: '/', display: 'standalone', background_color: '#F6F6F3', theme_color: '#F6F6F3', lang: 'en',
     description: `${n} free tools that run entirely in your browser. No uploads, no account, works offline.`,
     icons: [{ src: '/favicon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/favicon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
     shortcuts: [{ name: 'Compress image', url: '/tools/image-compress/' }, { name: 'Merge PDFs', url: '/tools/pdf-merge/' }, { name: 'JSON formatter', url: '/tools/json-formatter/' }],
@@ -449,17 +461,18 @@ function main() {
 
   // sitemap: keep marketing pages from the old sitemap, add the tool pages
   const oldSitemap = HAS_SITE ? fs.readFileSync(path.join(SRC_SITE, 'sitemap.xml'), 'utf8') : '';
-  const keep = [...oldSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => /\.html$/.test(u));
-  const urls = ['/', '/tools/', ...CATS.map((c) => `/${c.path}/`), ...tools.map((t) => `/tools/${t.s}/`), ...PG.DT.PAGE_ORDER.map((k) => `/${k}/`)];
+  const keep = [...oldSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => /\.html$/.test(u) && !/\/dartbox\.html$/.test(u));
+  // "/" is the site's home page: DartBox when merged, the tools on their own
+  const urls = [...new Set(['/', TOOLS_HOME, ALL_TOOLS, ...CATS.map((c) => `/${c.path}/`), ...tools.map((t) => `/tools/${t.s}/`), ...PG.DT.PAGE_ORDER.map((k) => `/${k}/`)])];
   write(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u, i) => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${TODAY}</lastmod>${i === 0 ? '<priority>1.0</priority>' : ''}</url>`).join('\n')}\n${keep.map((u) => `  <url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
   // service worker
-  const shell = ['index.html', 'app/app.css', 'app/core.js', 'app/catalog.js', 'app/icons.js', 'app/fonts/InterTight-var.woff', 'app/fonts/Lora-var.woff', 'app/fonts/Lora-Italic-var.woff', 'app/fonts/DMMono-Regular.woff', 'app/fonts/DMMono-Medium.woff', 'favicon.svg', 'manifest.webmanifest'];
+  const shell = [SHELL_PAGE, 'app/app.css', 'app/core.js', 'app/catalog.js', 'app/icons.js', 'app/fonts/InterTight-var.woff', 'app/fonts/Lora-var.woff', 'app/fonts/Lora-Italic-var.woff', 'app/fonts/DMMono-Regular.woff', 'app/fonts/DMMono-Medium.woff', 'favicon.svg', 'manifest.webmanifest'];
   const appRoutes = ['tools', 'recent', 'favorites', 'settings', ...PG.DT.PAGE_ORDER, ...CATS.map((c) => c.path)];
-  write(path.join(OUT, 'sw.js'), fs.readFileSync(path.join(B, 'sw.template.js'), 'utf8').replace('__VERSION__', VERSION).replace('__SHELL__', JSON.stringify(shell)).replace('__ROUTES__', JSON.stringify(appRoutes)));
+  write(path.join(OUT, 'sw.js'), fs.readFileSync(path.join(B, 'sw.template.js'), 'utf8').replace('__VERSION__', VERSION).replace('__SHELL__', JSON.stringify(shell)).replace('__ROUTES__', JSON.stringify(appRoutes)).replace('__HOME__', JSON.stringify(TOOLS_HOME.slice(1))));
 
   // README
-  write(path.join(OUT, 'humans.txt'), '/* TEAM */\nDart Browser Tools: Dart Browser\nSite: https://dartbrowser.com\nSource: https://github.com/dartbrowser/dart-browser-tools (GPL-3.0)\nDartBox: https://dartbrowser.com/dartbox.html, source at https://github.com/dartbrowser/dartbox (Apache-2.0)\nContact: team@dartbrowser.com\n\n/* SITE */\nStandards: HTML, CSS, JavaScript\nComponents: see /about-tools/ for the open-source libraries used\n');
+  write(path.join(OUT, 'humans.txt'), '/* TEAM */\nDart Browser Tools: Dart Browser\nSite: https://dartbrowser.com\nSource: https://github.com/dartbrowser/dart-browser-tools (GPL-3.0)\nDartBox: https://dartbrowser.com/, source at https://github.com/dartbrowser/dartbox (Apache-2.0)\nContact: team@dartbrowser.com\n\n/* SITE */\nStandards: HTML, CSS, JavaScript\nComponents: see /about-tools/ for the open-source libraries used\n');
   write(path.join(OUT, 'README.md'), fs.readFileSync(path.join(B, 'README.template.md'), 'utf8').replace(/__N__/g, n).replace('__CATS__', CATS.map((c) => `| ${c.name} | \`/${c.path}/\` | ${counts[c.id] || 0} |`).join('\n')).replace('__VERSION__', VERSION));
 
   if (WARN.length) console.warn('OPTION WARNINGS:\n  ' + WARN.join('\n  '));

@@ -3,6 +3,9 @@
 const V = 'dart-tools-__VERSION__';
 const SHELL = __SHELL__;
 const ROUTES = __ROUTES__;
+// the tools' home page: "" when the tools are the whole site, "tools/" inside dartbrowser.com,
+// whose home page (DartBox) is not part of the tools app
+const HOME = __HOME__;
 const BASE = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (e) => {
@@ -14,9 +17,17 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
+// A page that was never opened falls back to the cached app shell. Its links to the app's files are
+// relative to where the shell lives, so it gets a <base> for that place.
+function shell() {
+  const at = BASE + HOME;
+  return caches.match(at + 'index.html').then((r) => r && r.text().then((html) =>
+    new Response(html.replace('<head>', '<head><base href="' + at + '">'), { headers: { 'Content-Type': 'text/html; charset=utf-8' } })));
+}
+
 function isAppNavigation(url) {
   const p = '/' + url.pathname.slice(BASE.length);
-  if (p === '/' || p === '/index.html') return true;
+  if (p === '/' || p === '/index.html') return HOME === '';
   return ROUTES.includes(p.split('/')[1]);
 }
 
@@ -34,7 +45,7 @@ self.addEventListener('fetch', (e) => {
           if (res.ok) { const copy = res.clone(); caches.open(V).then((c) => c.put(req, copy)); }
           return res;
         })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match(BASE + 'index.html')))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || shell()))
     );
     return;
   }
