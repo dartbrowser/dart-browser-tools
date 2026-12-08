@@ -3,6 +3,14 @@
 Static site. Drop this folder (or the zip) on Netlify — no build step, no server
 code, no environment variables.
 
+## What changed in v31.4
+
+DartBox's second command: `curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash` makes
+an agent template from the newest Ubuntu, downloaded from Ubuntu's own servers. With a site
+source, the build serves it from the DartBox repository through a rewrite in `_redirects`, like
+the installer. The DartBox card on the tools home shows both commands, cut in the middle on
+narrow screens so they still read differently.
+
 ## What changed in v31.3
 
 **DartBox is the home page.** `/` is the DartBox page (it was `dartbox.html`, which now

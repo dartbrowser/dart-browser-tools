@@ -16,7 +16,7 @@ const OUT = path.resolve(process.env.OUT || path.join(B, 'dist'));
 const VENDOR = path.resolve(process.env.VENDOR || path.join(B, 'vendor'));
 const LUCIDE = path.resolve(process.env.LUCIDE || path.join(VENDOR, 'lucide'));
 const ORIGIN = 'https://dartbrowser.com';
-const VERSION = '31.3';
+const VERSION = '31.4';
 // The tools' home page and the list of every tool. Merged into dartbrowser.com, whose home page
 // is DartBox, the tools live under /tools/; on their own they keep the whole site.
 const TOOLS_HOME = HAS_SITE ? '/tools/' : '/';
@@ -420,10 +420,12 @@ function main() {
   redirects.push('', '# Short category URLs');
   for (const c of CATS) if (!['security'].includes(c.id) && c.id !== c.path) redirects.push(`/${c.id}  /${c.path}/  301`);
   redirects.push('/home  /  301', `/all  ${ALL_TOOLS}  301`, '/tool/*  /tools/:splat  301');
-  // the one-command installer is served from the DartBox repository, so it is always the current one:
+  // the one-command installer, and the command that makes an Ubuntu template from the newest Ubuntu,
+  // are served from the DartBox repository, so they are always the current ones:
   //   curl -fsSL https://dartbrowser.com/dartbox/install.sh | bash
+  //   curl -fsSL https://dartbrowser.com/dartbox/ubuntu.sh | bash
   // DartBox is the home page, so its old address and short links go there
-  if (HAS_SITE) redirects.push('', '# DartBox installer and short links', '/dartbox/install.sh  https://raw.githubusercontent.com/dartbrowser/dartbox/main/scripts/install.sh  200', '/dartbox.html  /  301', '/dartbox  /  301', '/dartbox/  /  301', '/dartbox/build  /dartbox-build.html  301', '/dartbox/build/  /dartbox-build.html  301');
+  if (HAS_SITE) redirects.push('', '# DartBox installer and short links', '/dartbox/install.sh  https://raw.githubusercontent.com/dartbrowser/dartbox/main/scripts/install.sh  200', '/dartbox/ubuntu.sh  https://raw.githubusercontent.com/dartbrowser/dartbox/main/scripts/ubuntu-template.sh  200', '/dartbox.html  /  301', '/dartbox  /  301', '/dartbox/  /  301', '/dartbox/build  /dartbox-build.html  301', '/dartbox/build/  /dartbox-build.html  301');
   write(path.join(OUT, '_redirects'), redirects.join('\n') + '\n');
 
   write(path.join(OUT, '_headers'), `/*

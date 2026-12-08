@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var DT = (window.DT = window.DT || {});
-  DT.version = '31.3';
+  DT.version = '31.4';
   DT.USERS = '100k+';          /* shown above the home heading — keep in line with your analytics */
   DT.LAUNCH = 'Q1 2027';       /* full Dart Browser launch */
   DT.REPO = 'https://github.com/dartbrowser/dart-browser-tools';
@@ -1368,8 +1368,10 @@
     var box = h('article', { class: 'dt-fam dt-fam-box', 'aria-labelledby': 'h-dartbox' },
       h('div', { class: 'dt-fam-vis', 'aria-hidden': 'true' },
         h('div', { class: 'dt-fam-term' }, dots(),
-          h('code', null, h('span', { class: 'p' }, '$ '), 'curl -fsSL https://dartbrowser.com/dartbox/install.sh | bash'),
-          h('code', { class: 'out' }, 'DartBox is installed.'),
+          // cut in the middle on narrow cards, so the two commands still read differently
+          h('code', { class: 'mid' }, h('span', { class: 'p' }, '$ '), h('span', { class: 'cut' }, 'curl -fsSL https://dartbrowser.com/dartbox/'), h('span', null, 'install.sh | bash')),
+          h('code', { class: 'mid' }, h('span', { class: 'p' }, '$ '), h('span', { class: 'cut' }, 'curl -fsSL https://dartbrowser.com/dartbox/'), h('span', null, 'ubuntu.sh | bash')),
+          h('code', { class: 'out' }, 'Ubuntu is ready in DartBox as "Ubuntu Agent".'),
           h('code', null, h('span', { class: 'p' }, '$ '), 'dartctl session create "Ubuntu Agent"'),
           h('code', { class: 'out' }, 'agent-7f3c · disposable · nothing of yours shared'))),
       h('div', { class: 'dt-fam-t' },

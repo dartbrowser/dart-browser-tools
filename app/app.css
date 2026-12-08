@@ -984,6 +984,9 @@ html.dark .dt-hx-glow { opacity: .13; }
 .dt-fam-term code { display: block; font: 400 12.5px/1.5 var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dt-fam-term code .p { color: #8C8C99; }
 .dt-fam-term code.out { color: #B5E853; }
+.dt-fam-term code.mid { display: flex; }
+.dt-fam-term code.mid > span { flex: none; white-space: pre; }
+.dt-fam-term code.mid > .cut { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .dt-fam-win { background: var(--card); box-shadow: 0 0 0 1px var(--line-2); }
 .dt-fam-dots { display: inline-flex; gap: 6px; margin-bottom: 4px; }
 .dt-fam-dots i { width: 9px; height: 9px; border-radius: 50%; background: #FF5F57; }
