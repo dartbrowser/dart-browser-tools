@@ -3,6 +3,13 @@
 Static site. Drop this folder (or the zip) on Netlify — no build step, no server
 code, no environment variables.
 
+## What changed in v31.2
+
+DartBox installs with one command (`curl -fsSL https://dartbrowser.com/dartbox/install.sh | bash`,
+served from the DartBox repository through a rewrite in `_redirects`), and has its own privacy
+notice (`dartbox-privacy.html`) and terms (`dartbox-terms.html`), linked from the footer's Trust
+column. The DartBox menu and footer column now lead with Install.
+
 ## What changed in v31.1
 
 **DartBox** joins the site: disposable computers for AI agents, open source

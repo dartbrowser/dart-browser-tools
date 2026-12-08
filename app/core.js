@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var DT = (window.DT = window.DT || {});
-  DT.version = '31.1';
+  DT.version = '31.2';
   DT.USERS = '100k+';          /* shown above the home heading — keep in line with your analytics */
   DT.LAUNCH = 'Q1 2027';       /* full Dart Browser launch */
   DT.REPO = 'https://github.com/dartbrowser/dart-browser-tools';
@@ -1001,7 +1001,7 @@
   function siteNavData() {
     return [
       [['DartBox', h('span', { class: 'dt-snav-new' }, 'New')], [
-        ['DartBox', [['DartBox', '/dartbox.html', 'Disposable computers for AI agents, on your Mac'], ['Build from source', '/dartbox-build.html', 'One command, no Apple Developer account'], ['How it works', '/dartbox.html#how', 'Templates, sessions, and nothing kept'], ['Security limits', '/dartbox.html#limits', 'What it isolates, and what it does not']]],
+        ['DartBox', [['DartBox', '/dartbox.html', 'Disposable computers for AI agents, on your Mac'], ['Install', '/dartbox.html#install', 'One command in Terminal, about a minute'], ['Build from source', '/dartbox-build.html', 'If you want to build it yourself'], ['Security limits', '/dartbox.html#limits', 'What it isolates, and what it does not']]],
         ['Open source', [['Source code', DT.DARTBOX, 'Apache-2.0, built on UTM'], ['Agent guide', DT.DARTBOX + '/blob/main/Documentation/Agents.md', 'Sessions, files, commands and screenshots'], ['Security model', DT.DARTBOX + '/blob/main/Documentation/SecurityModel.md', 'Every layer of isolation, written down'], ['Report a vulnerability', DT.DARTBOX + '/security/advisories/new', 'Privately, on GitHub']]]]],
       ['Browser', [
         ['The browser', [['Dart Browser', '/browser.html', 'Private beta now, full release in ' + DT.LAUNCH], ['Overview', '/product.html', 'How the three layers fit together'], ['All features', '/features.html', 'Every capability, with specs and known limits'], ['Dart Agent', '/product.html#agent', 'A local agent that reads your tabs, not your life'], ['Security layer', '/product.html#security', 'Hardware-bound keys, post-quantum by default']]],
@@ -1048,7 +1048,7 @@
     });
     /* one menu with every page, for narrow screens */
     compact = [
-      ['DartBox', [['DartBox', '/dartbox.html'], ['Build from source', '/dartbox-build.html'], ['Source code', DT.DARTBOX]]],
+      ['DartBox', [['DartBox', '/dartbox.html'], ['Install', '/dartbox.html#install'], ['Build from source', '/dartbox-build.html'], ['Source code', DT.DARTBOX]]],
       ['Browser', [['Dart Browser', '/browser.html'], ['Overview', '/product.html'], ['All features', '/features.html'], ['Bring your own model', '/product.html#byom'], ['Pricing', '/pricing.html'], ['Download Private Beta', '/private-beta.html']]],
       ['Research', [['Overview', '/research.html'], ['Publications', '/publications.html'], ['People', '/people.html'], ['Open artefacts', '/open-source.html']]],
       ['Company', [['About', '/about.html'], ['Careers', '/careers.html'], ['Blog', '/blog.html'], ['Contact', '/contact.html'], ['Security & data', '/security.html']]]];
@@ -1074,11 +1074,11 @@
     function cp(id) { return catById[id] ? catPath(catById[id]) : '/tools/'; }
     var cols = [
       ['Tools', [['All ' + N + ' tools', '/tools/'], ['Image tools', cp('images')], ['PDF tools', cp('pdf')], ['Developer tools', cp('developer')], ['About the tools', '/about-tools/'], ['FAQ', '/tools-faq/'], ['Source code (GPL-3.0)', DT.REPO]]],
-      ['DartBox', [['DartBox', '/dartbox.html'], ['Build from source', '/dartbox-build.html'], ['How it works', '/dartbox.html#how'], ['What agents can do', '/dartbox.html#agents'], ['Security limits', '/dartbox.html#limits'], ['Source code (Apache-2.0)', DT.DARTBOX]]],
+      ['DartBox', [['DartBox', '/dartbox.html'], ['Install', '/dartbox.html#install'], ['Build from source', '/dartbox-build.html'], ['How it works', '/dartbox.html#how'], ['Security limits', '/dartbox.html#limits'], ['Source code (Apache-2.0)', DT.DARTBOX]]],
       ['Browser', [['Dart Browser', '/browser.html'], ['Overview', '/product.html'], ['All features', '/features.html'], ['Dart Agent', '/product.html#agent'], ['Security layer', '/product.html#security'], ['Bring your own model', '/product.html#byom'], ['Pricing', '/pricing.html'], ['Private beta', '/private-beta.html']]],
       ['Research', [['Overview', '/research.html'], ['Publications', '/publications.html'], ['People', '/people.html'], ['Open artefacts', '/open-source.html'], ['research@dartbrowser.com', 'mailto:research@dartbrowser.com']]],
       ['Company', [['About', '/about.html'], ['Careers', '/careers.html'], ['Blog', '/blog.html'], ['Contact', '/contact.html']]],
-      ['Trust', [['Security & data', '/security.html'], ['Privacy', '/privacy.html'], ['Terms', '/terms.html'], ['Tools privacy', '/tools-privacy/'], ['Tools terms', '/tools-terms/'], ['security@dartbrowser.com', 'mailto:security@dartbrowser.com'], ['legal@dartbrowser.com', 'mailto:legal@dartbrowser.com']]]];
+      ['Trust', [['Security & data', '/security.html'], ['Privacy', '/privacy.html'], ['Terms', '/terms.html'], ['Tools privacy', '/tools-privacy/'], ['Tools terms', '/tools-terms/'], ['DartBox privacy', '/dartbox-privacy.html'], ['DartBox terms', '/dartbox-terms.html'], ['security@dartbrowser.com', 'mailto:security@dartbrowser.com'], ['legal@dartbrowser.com', 'mailto:legal@dartbrowser.com']]]];
     var seal = '<svg viewBox="0 0 120 120"><defs><path id="dt-seal-path" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><g class="dt-seal-spin"><text font-family="Lora, Georgia, serif" font-size="10.5" font-weight="600" fill="currentColor"><textPath href="#dt-seal-path" textLength="279" lengthAdjust="spacing">DART BROWSER &#183; BUILT IN DELHI &amp; SF &#183;</textPath></text></g><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="60" cy="60" r="21" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="60" cy="60" r="11" fill="none" stroke="currentColor" stroke-width="1"/><g transform="translate(49.5 49.5) scale(0.66)"><path d="' + LOGO_PATH + '" fill="currentColor"/></g></svg>';
     /* the signup opens a ready-to-send email; the form itself never posts to a mailto: address,
        which browsers treat as an insecure form on an https page */
@@ -1357,10 +1357,10 @@
     var box = h('article', { class: 'dt-fam dt-fam-box', 'aria-labelledby': 'h-dartbox' },
       h('div', { class: 'dt-fam-vis', 'aria-hidden': 'true' },
         h('div', { class: 'dt-fam-term' }, dots(),
+          h('code', null, h('span', { class: 'p' }, '$ '), 'curl -fsSL https://dartbrowser.com/dartbox/install.sh | bash'),
+          h('code', { class: 'out' }, 'DartBox is installed.'),
           h('code', null, h('span', { class: 'p' }, '$ '), 'dartctl session create "Ubuntu Agent"'),
-          h('code', { class: 'out' }, 'agent-7f3c · disposable · nothing of yours shared'),
-          h('code', null, h('span', { class: 'p' }, '$ '), 'dartctl session destroy agent-7f3c'),
-          h('code', { class: 'out' }, 'deleted · template untouched'))),
+          h('code', { class: 'out' }, 'agent-7f3c · disposable · nothing of yours shared'))),
       h('div', { class: 'dt-fam-t' },
         h('span', { class: 'dt-fam-tag' }, h('i', { class: 'dt-dot' }), 'New · Open source'),
         h('h3', { id: 'h-dartbox' }, h('a', { href: siteLink('/dartbox.html') }, 'DartBox')),
@@ -1368,7 +1368,7 @@
         h('p', null, 'Every agent gets its own virtual machine, with root, a terminal and a desktop, and none of your files, clipboard or devices. When the work is done, the whole machine is thrown away.'),
         h('div', { class: 'dt-fam-a' },
           h('a', { class: 'dt-btn primary', href: siteLink('/dartbox.html') }, h('span', null, 'Meet DartBox'), DT.icon('arrow-right', 15)),
-          h('a', { class: 'dt-btn', href: siteLink('/dartbox-build.html') }, h('span', null, 'Build from source')))));
+          h('a', { class: 'dt-btn', href: siteLink('/dartbox.html#install') }, h('span', null, 'Install in one command')))));
     var browser = h('article', { class: 'dt-fam dt-fam-browser', 'aria-labelledby': 'h-dbrowser' },
       h('div', { class: 'dt-fam-vis', 'aria-hidden': 'true' },
         h('div', { class: 'dt-fam-win' }, dots(),

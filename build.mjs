@@ -16,7 +16,7 @@ const OUT = path.resolve(process.env.OUT || path.join(B, 'dist'));
 const VENDOR = path.resolve(process.env.VENDOR || path.join(B, 'vendor'));
 const LUCIDE = path.resolve(process.env.LUCIDE || path.join(VENDOR, 'lucide'));
 const ORIGIN = 'https://dartbrowser.com';
-const VERSION = '31.1';
+const VERSION = '31.2';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 export const CATS = [
@@ -409,7 +409,9 @@ function main() {
   redirects.push('', '# Short category URLs');
   for (const c of CATS) if (!['security'].includes(c.id) && c.id !== c.path) redirects.push(`/${c.id}  /${c.path}/  301`);
   redirects.push('/home  /  301', '/all  /tools/  301', '/tool/*  /tools/:splat  301');
-  if (HAS_SITE) redirects.push('', '# DartBox short links', '/dartbox  /dartbox.html  301', '/dartbox/  /dartbox.html  301', '/dartbox/build  /dartbox-build.html  301', '/dartbox/build/  /dartbox-build.html  301');
+  // the one-command installer is served from the DartBox repository, so it is always the current one:
+  //   curl -fsSL https://dartbrowser.com/dartbox/install.sh | bash
+  if (HAS_SITE) redirects.push('', '# DartBox installer and short links', '/dartbox/install.sh  https://raw.githubusercontent.com/dartbrowser/dartbox/main/scripts/install.sh  200', '/dartbox  /dartbox.html  301', '/dartbox/  /dartbox.html  301', '/dartbox/build  /dartbox-build.html  301', '/dartbox/build/  /dartbox-build.html  301');
   write(path.join(OUT, '_redirects'), redirects.join('\n') + '\n');
 
   write(path.join(OUT, '_headers'), `/*
