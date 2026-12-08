@@ -5,7 +5,7 @@
    Placeholders: {N} tools, {NCATS} categories, {REPO} source URL, {LAUNCH} browser launch, {UPDATED} date, {CREDITS} library list. */
 (function () {
   var DT = window.DT = window.DT || {};
-  var UPDATED = '7 December 2026';
+  var UPDATED = '8 December 2026';
   var P = {};
 
   P['about-tools'] = {
@@ -82,7 +82,7 @@
     html: '' +
       '<p class="dt-meta">Last updated {UPDATED} · These terms apply to the tools at dartbrowser.com. The <a href="/terms.html">Dart Browser Terms of Service</a> apply to the browser and our other services.</p>' +
       '<h2>1. Agreement</h2>' +
-      '<p>Dart Browser Tools (the “Tools”) are provided by Dart Browser, incorporated in India with its registered address at LG-41, A 2/3, Lusa Tower, Azadpur, Delhi 110033, India. By using the Tools you agree to these terms. Where these terms and the Dart Browser Terms of Service differ about the Tools, these terms apply.</p>' +
+      '<p>Dart Browser Tools (the “Tools”) are provided by Dart Browser, whose office is at LG-41, A 2/3, Lusa Tower, Azadpur, Delhi 110033, India. By using the Tools you agree to these terms. Where these terms and the Dart Browser Terms of Service differ about the Tools, these terms apply.</p>' +
       '<h2>2. The Tools are free</h2>' +
       '<p>The Tools are free to use for personal and commercial work. No account is required. We may add, change or remove tools at any time; copies cached on your device keep working offline.</p>' +
       '<h2>3. Open-source licence</h2>' +

@@ -16,7 +16,7 @@ const OUT = path.resolve(process.env.OUT || path.join(B, 'dist'));
 const VENDOR = path.resolve(process.env.VENDOR || path.join(B, 'vendor'));
 const LUCIDE = path.resolve(process.env.LUCIDE || path.join(VENDOR, 'lucide'));
 const ORIGIN = 'https://dartbrowser.com';
-const VERSION = '31.5';
+const VERSION = '31.6';
 // The tools' home page and the list of every tool. Merged into dartbrowser.com, whose home page
 // is DartBox, the tools live under /tools/; on their own they keep the whole site.
 const TOOLS_HOME = HAS_SITE ? '/tools/' : '/';

@@ -3,6 +3,11 @@
 Static site. Drop this folder (or the zip) on Netlify — no build step, no server
 code, no environment variables.
 
+## What changed in v31.6
+
+The tools' terms describe Dart Browser by its office address, like the Dart Browser and DartBox
+terms.
+
 ## What changed in v31.5
 
 The DartBox card on the tools home promises a desktop only when an agent needs one: DartBox's
